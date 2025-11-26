@@ -3,18 +3,36 @@ package com.ark.nimonscooked.Game.Round;
 import com.ark.Player.PlayerManager;
 import com.ark.nimonscooked.Game.Order.OrderManager;
 import com.ark.nimonscooked.Game.Score.ScoreManager;
+import com.ark.nimonscooked.UIElement;
+import com.ark.nimonscooked.World.Maps.SushiMap;
 import com.ark.nimonscooked.World.WorldManager;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Round {
     private PlayerManager playerManager;
     private WorldManager worldManager;
     private OrderManager orderManager;
     private ScoreManager scoreManager;
+    private final int PLAYER_COUNT = 2;
 
+    public Round(){
+        playerManager = new PlayerManager(PLAYER_COUNT);
+        worldManager = new WorldManager();
+        orderManager = new OrderManager();
+        scoreManager = new ScoreManager();
+        elements = new ArrayList<>();
+    }
     public void begin(){
-
+        worldManager.switchMap(new SushiMap(50, 50));
     }
     public void end(){
         
+    }
+
+    List<UIElement> elements;
+    public List<UIElement> getUIElements(){
+        return elements;
     }
 }
