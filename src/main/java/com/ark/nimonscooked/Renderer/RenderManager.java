@@ -5,6 +5,7 @@ import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.World.Camera;
 import com.ark.nimonscooked.World.Entity;
+import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.World;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -17,9 +18,9 @@ public class RenderManager {
     private final UIRenderer uiRenderer;
     private final GameRenderer gameRenderer;
     private Canvas canvas;
-    public RenderManager(){
-        uiRenderer = new UIRenderer();
-        gameRenderer = new GameRenderer(this);
+    public RenderManager(double width, double height){
+        uiRenderer = new UIRenderer(width, height, new Position(0,0));
+        gameRenderer = new GameRenderer(this, width, height, new Position(0,0));
         canvas = new Canvas();
         gameRenderer.setGraphicsContext(canvas.getGraphicsContext2D());
     }

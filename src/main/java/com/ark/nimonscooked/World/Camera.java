@@ -22,6 +22,9 @@ public class Camera extends Rectangle{
     public static Camera getActiveCamera(){
         return activeCamera;
     }
+    public double getRatio(){
+        return width/height;
+    }
     public Set<Entity> intersectViewport(List<Entity> elements){
         Set<Entity> result = new HashSet<Entity>();
 

@@ -15,9 +15,7 @@ public class MovableEntity extends Entity implements Movable{
     @Override
     public void move(Movement movement) {
         // register to renderer
-        prevPosition = new Position(position);
         direction = movement.direction;
         position.add(movement);
-        NimonsCooked.getRenderManager().addEntity(this);
     }
 }

@@ -4,6 +4,7 @@ import com.ark.nimonscooked.NimonsCooked;
 import com.ark.nimonscooked.World.Camera;
 import com.ark.nimonscooked.World.Entity;
 import com.ark.nimonscooked.World.Position;
+import com.ark.nimonscooked.World.Rectangle;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -19,6 +20,10 @@ public class GameRenderer extends Renderer<Entity> {
     private static Color BACKGROUND_COLOR = Color.WHITE;
 
     public GameRenderer(RenderManager rm){
+        this(rm, 200, 500, new Position(0,0));
+    }
+    public GameRenderer(RenderManager rm, double width, double height, Position position){
+        super(width, height, position);
         this.rm = rm;
         entitiesToRender = new ArrayList<>();
     }
@@ -27,14 +32,17 @@ public class GameRenderer extends Renderer<Entity> {
     }
     @Override
     public void render(Entity entity) {
-        Position prev = entity.getPreviousPosition();
         Position p = entity.getPosition();
+        clear();
         gc.setGlobalAlpha(1.0);
-        gc.setFill(BACKGROUND_COLOR);
-        gc.fillRect(prev.x*TILE_SIZE, prev.y*TILE_SIZE, TILE_SIZE, TILE_SIZE);
         gc.setFill(Color.BLUE);
         gc.fillRect(p.x*TILE_SIZE, p.y*TILE_SIZE, TILE_SIZE, TILE_SIZE);
-        System.out.println("Render Entity: "+entity.getName() + " " + prev + " -> " + p);
+    }
+
+    public void clear(){
+        gc.setGlobalAlpha(1.0);
+        gc.setFill(BACKGROUND_COLOR);
+        gc.fillRect(0,0, width, height);
     }
 
     public List<Entity> entitiesToRender;
@@ -43,7 +51,6 @@ public class GameRenderer extends Renderer<Entity> {
         for(Entity entity: entities){
             render(entity);
         }
-        clearEntities();
     }
     private void clearEntities(){
         entitiesToRender.clear();

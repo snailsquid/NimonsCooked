@@ -21,20 +21,21 @@ public class NimonsCooked extends Application {
     private static RenderManager renderManager;
     private RoundManager roundManager;
     private InputManager inputManager;
+    private static double WIDTH = 320, HEIGHT = 240;
     @Override
     public void start(Stage stage) throws IOException {
-        renderManager = new RenderManager();
+        StackPane root = new StackPane();
+        renderManager = new RenderManager(WIDTH, HEIGHT);
         roundManager = new RoundManager();
         roundManager.beginRound(new Round());
 
-        StackPane root = new StackPane();
         Canvas canvas = renderManager.getCanvas();
 
 
         root.getChildren().add(canvas);
         canvas.widthProperty().bind(root.widthProperty());
         canvas.heightProperty().bind(root.heightProperty());
-        Scene scene = new Scene(root, 320, 240);
+        Scene scene = new Scene(root, WIDTH, HEIGHT);
 
         stage.setTitle("Nimons!");
         stage.setScene(scene);
