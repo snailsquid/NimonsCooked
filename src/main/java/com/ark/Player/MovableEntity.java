@@ -18,7 +18,6 @@ public class MovableEntity extends Entity implements Movable, Directional {
         // register to renderer
         direction = movement.direction;
         position.add(movement);
-        System.out.println(position);
     }
 
     @Override

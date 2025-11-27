@@ -26,6 +26,9 @@ public abstract class World {
         load();
     }
 
+    public Tile getTile(int x, int y){
+        return layout.get(x).get(y);
+    }
     public abstract void load();
     public abstract void unload();
     public abstract void importLayout();
