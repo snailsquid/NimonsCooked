@@ -1,8 +1,9 @@
 package com.ark.nimonscooked.World;
 
 import com.ark.nimonscooked.NimonsCooked;
+import com.ark.nimonscooked.Renderer.Renderable;
 
-public class Entity {
+public class Entity implements Renderable {
     protected String name;
     protected Position position;
     protected boolean blocking;
@@ -30,4 +31,5 @@ public class Entity {
         return layer;
     }
     public String getName() {return name;}
+
 }
