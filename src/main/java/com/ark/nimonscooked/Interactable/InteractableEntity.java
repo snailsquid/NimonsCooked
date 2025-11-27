@@ -1,8 +1,13 @@
 package com.ark.nimonscooked.Interactable;
 
-import com.ark.Player.Player;
+import com.ark.Player.PlayerEntity;
 import com.ark.nimonscooked.World.Entity;
+import com.ark.nimonscooked.World.World;
 
 public abstract class InteractableEntity extends Entity {
-    public abstract void interact(Player player);
+    public InteractableEntity(World world) {
+        super(world);
+    }
+
+    public abstract void interact(PlayerEntity playerEntity);
 }

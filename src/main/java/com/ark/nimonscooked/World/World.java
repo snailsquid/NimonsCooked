@@ -26,6 +26,9 @@ public abstract class World {
         load();
     }
 
+    public Tile getTile(Position p){
+        return getTile((int) p.x,(int) p.y);
+    }
     public Tile getTile(int x, int y){
         return layout.get(x).get(y);
     }
@@ -34,5 +37,16 @@ public abstract class World {
     public abstract void importLayout();
     public static Camera getActiveCamera() {
         return activeCamera;
+    }
+    public <T extends Entity> void spawnEntity(Class<T> type, T e){
+        getTile(e.getPosition()).setEntity(type, e);
+    }
+    public <T extends Entity> void despawnEntity(Class<T> type, T e){
+        getTile(e.getPosition()).setEntity(type, null);
+    }
+    public <T extends Entity> void moveEntity(Class<T> type, T e, Position newPos){
+        despawnEntity(type, e);
+        e.setPosition(newPos);
+        spawnEntity(type, e);
     }
 }

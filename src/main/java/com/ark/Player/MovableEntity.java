@@ -1,15 +1,12 @@
 package com.ark.Player;
 
 import com.ark.nimonscooked.NimonsCooked;
-import com.ark.nimonscooked.World.Direction;
-import com.ark.nimonscooked.World.Directional;
-import com.ark.nimonscooked.World.Entity;
-import com.ark.nimonscooked.World.Position;
+import com.ark.nimonscooked.World.*;
 
 public class MovableEntity extends Entity implements Movable, Directional {
     protected Direction direction;
-    public MovableEntity(String name, Position position, Direction direction){
-        super(name, position, true, 10);
+    public MovableEntity(String name, Position position, Direction direction, World world){
+        super(name, position, true, 10, world);
         this.direction = direction;
     }
 

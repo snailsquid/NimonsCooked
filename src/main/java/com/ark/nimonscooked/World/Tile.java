@@ -19,4 +19,7 @@ public class Tile {
 
         return prev;
     }
+    public <T extends Entity> void removeEntity(Class<T> type){
+        entities.remove(type);
+    }
 }

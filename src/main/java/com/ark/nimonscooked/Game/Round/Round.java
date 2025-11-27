@@ -19,7 +19,7 @@ public class Round {
 
     public Round(){
         System.out.println(this);
-        playerManager = new PlayerManager(PLAYER_COUNT);
+        playerManager = new PlayerManager(PLAYER_COUNT, WorldManager.getCurrentWorld());
         worldManager = new WorldManager();
         orderManager = new OrderManager();
         scoreManager = new ScoreManager();
