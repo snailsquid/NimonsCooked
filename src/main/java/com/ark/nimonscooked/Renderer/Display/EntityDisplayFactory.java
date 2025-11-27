@@ -22,9 +22,6 @@ public class EntityDisplayFactory implements DisplayFactory<EntityDisplay> {
         if(r instanceof Player e) {
             ret = new PlayerDisplay(e);
         }
-        if(ret!=null){
-            ret.draw(gc);
-        }
         return ret;
     }
 }

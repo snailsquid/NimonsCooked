@@ -11,8 +11,9 @@ public class PlayerManager {
     private List<Player> players = new ArrayList<>();
 
     public PlayerManager(int amount){
+        System.out.println(amount);
         for(int i = 0; i<amount; i++){
-            players.add(new Player("j01", "Joe", new Position(0,0), Direction.Left));
+            players.add(new Player("j0"+i, "Joe"+i, new Position(0,0), Direction.Left));
         }
         activePlayer = players.getFirst();
     }
@@ -20,5 +21,6 @@ public class PlayerManager {
     static public Player getActivePlayer(){
         return activePlayer;
     }
+
 
 }
