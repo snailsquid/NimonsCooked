@@ -25,7 +25,7 @@ public class Round {
         elements = new ArrayList<>();
     }
     public void begin(){
-        worldManager.switchMap(new SushiMap(50, 50));
+        worldManager.switchMap(new SushiMap());
     }
     public void end(){
         
