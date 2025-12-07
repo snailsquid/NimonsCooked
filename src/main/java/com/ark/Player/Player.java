@@ -6,19 +6,24 @@ import com.ark.nimonscooked.Item.ItemEntity;
 import com.ark.nimonscooked.Item.PlayerInventory;
 import com.ark.nimonscooked.World.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class Player extends MovableEntity {
-    private String id;
+    private int id;
     private Action currentAction;
     private final PlayerInventory inventory;
+    private static int lastId = 0;
 
-    public Player(String id, String name, Position position, Direction direction){
+    public Player(String name, Position position, Direction direction){
         super(name, position, direction);
-        this.id = id;
+        this.id = lastId+1;
+        lastId = this.id;
         this.direction = direction;
         this.inventory = new PlayerInventory();
     }
     public Player(){
-        this("000", "unnamed", new Position(0,0), Direction.Left);
+        this("unnamed", new Position(0,0), Direction.Left);
     }
 
     public void dropPickup(){

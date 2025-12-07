@@ -5,20 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="20dafa83-d050-4953-adc5-0cc3fb27b099" name="Changes" comment="feat: clear on every render">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Input/InputManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Input/InputManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/Player/MovableEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/Player/MovableEntity.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/Player/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/Player/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/Player/PlayerManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/Player/PlayerManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/Inventory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/Inventory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/ItemEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/ItemEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/Items/TestItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/Items/TestItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/PlayerInventory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Item/PlayerInventory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Entity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Entity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Maps/SushiMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Maps/SushiMap.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Tile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Tile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/World.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/World.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
