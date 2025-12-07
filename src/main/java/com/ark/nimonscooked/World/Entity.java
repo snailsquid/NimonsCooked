@@ -28,6 +28,7 @@ public class Entity implements Renderable {
     public Position getPosition(){
         return position;
     }
+    public void setPosition(Position p){position = p;}
     public int getLayer(){
         return layer;
     }
@@ -35,7 +36,6 @@ public class Entity implements Renderable {
     public void setWorld(World world){this.world = world;}
     @SuppressWarnings("unchecked")
     protected final <T extends Entity> Class<T> getConcreteClass() {
-        // The cast is performed ONLY here, where it is centralized.
         return (Class<T>) this.getClass();
     }
 }

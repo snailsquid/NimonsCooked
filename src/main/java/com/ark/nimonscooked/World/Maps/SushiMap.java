@@ -3,6 +3,7 @@ package com.ark.nimonscooked.World.Maps;
 import com.ark.Player.Player;
 import com.ark.Player.PlayerManager;
 import com.ark.nimonscooked.Game.Round.RoundManager;
+import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.ItemEntity;
 import com.ark.nimonscooked.Item.Items.TestItem;
 import com.ark.nimonscooked.World.Position;
@@ -19,8 +20,8 @@ public class SushiMap extends World {
 
     @Override
     public void load() {
-        layout.getFirst().getFirst().setEntity(Player.class, PlayerManager.getActivePlayer());
-        spawn(this, new ItemEntity(new TestItem(), new Position(2,2)));
+        Item test = new TestItem("Test3000");
+        spawn(this, new ItemEntity(test, new Position(2,2)));
         List<Player> players = worldManager.getRound().getPlayerManager().getPlayers();
         for(Player p : players){
             spawn(this, p);

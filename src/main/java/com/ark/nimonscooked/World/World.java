@@ -1,6 +1,7 @@
 package com.ark.nimonscooked.World;
 
 import com.ark.nimonscooked.Game.Order.Recipe;
+import javafx.geometry.Pos;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,7 @@ public abstract class World {
         for(int i = 0; i < WIDTH; i++){
             List<Tile> row = new ArrayList<>();
             for(int j = 0; j < HEIGHT; j++){
-                row.add(new Tile());
+                row.add(new Tile(this));
             }
             layout.add(row);
         }
@@ -29,17 +30,32 @@ public abstract class World {
     }
 
     public Tile getTile(int x, int y){
+        if(x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT){
+            return null;
+        }
         return layout.get(x).get(y);
     }
+    public void moveEntity(Entity e, Position destination){
+        Position prevPos = new Position(e.getPosition());
+        getTile(prevPos).pickupEntity(e.getConcreteClass());
+        getTile(destination).setEntity(e.getConcreteClass(), e);
+        e.setPosition(destination);
+    }
     public Tile getTile(Position p){
-        return layout.get((int)p.x).get((int)p.y);
+        return this.getTile(((int)p.x),((int)p.y));
     }
     public static <T extends Entity> T spawn(T entity){
         return spawn(WorldManager.getCurrentWorld(), entity);
     }
     public static <T extends Entity> T spawn(World world, T entity){
         entity.setWorld(world);
-        return world.getTile(entity.position).setEntity(entity.getConcreteClass(),entity);
+        Tile t = world.getTile(entity.position);
+        T e = t.setEntity(entity.getConcreteClass(), entity);
+        if(e != null){
+            System.out.println("There's already "+e.getName()+" in this location, overriding");
+        }
+        System.out.println("Spawned "+ entity.getName() + " at "+ entity.getPosition());
+        return e;
     };
     public abstract void load();
     public abstract void unload();

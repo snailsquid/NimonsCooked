@@ -13,7 +13,9 @@ public class PlayerManager {
     public PlayerManager(int amount){
         System.out.println(amount);
         for(int i = 0; i<amount; i++){
-            players.add(new Player("j0"+i, "Joe"+i, new Position(0,0), Direction.Left));
+            String name = "Joe"+i;
+            System.out.println("Spawning "+name);
+            players.add(new Player("j0"+i, name, new Position(0,i+1), Direction.Left));
         }
         activePlayer = players.getFirst();
     }

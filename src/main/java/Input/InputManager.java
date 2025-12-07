@@ -14,7 +14,7 @@ public class InputManager {
     public InputManager(){
         InputControls wasd = new MovementInputControls(KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D);
         InputControls arrows = new MovementInputControls(KeyCode.UP, KeyCode.DOWN, KeyCode.LEFT, KeyCode.RIGHT);
-        InputControl dropPickup = new InputControl(KeyCode.Q, new DropPickupAction(), "drop_pickup");
+        InputControl dropPickup = new InputControl(KeyCode.J, new DropPickupAction(), "drop_pickup");
         registerControl(wasd);
         registerControl(dropPickup);
     }

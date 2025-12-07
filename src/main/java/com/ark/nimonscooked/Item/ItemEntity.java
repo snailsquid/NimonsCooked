@@ -7,12 +7,17 @@ import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.WorldManager;
 
 public class ItemEntity extends InteractableEntity {
+    private Item item;
     public ItemEntity(Item item, Position position){
-        super(item.name, position, false, 5);
+        super(item.name, position, true, 5);
+        this.item = item;
     }
 
     @Override
     public void interact(Player player) {
+    }
+    public Item getItem(){
+        return item;
     }
 
 }
