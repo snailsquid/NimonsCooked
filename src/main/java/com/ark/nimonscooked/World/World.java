@@ -44,9 +44,6 @@ public abstract class World {
         getTile(destination).setEntity(e.getConcreteClass(), e);
         e.setPosition(destination);
     }
-    public Tile getTile(Position p){
-        return this.getTile(((int)p.x),((int)p.y));
-    }
     public static <T extends Entity> T spawn(T entity){
         return spawn(WorldManager.getCurrentWorld(), entity);
     }

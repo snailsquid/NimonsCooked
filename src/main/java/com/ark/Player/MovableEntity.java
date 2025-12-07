@@ -5,8 +5,8 @@ import com.ark.nimonscooked.World.*;
 
 public class MovableEntity extends Entity implements Movable, Directional {
     protected Direction direction;
-    public MovableEntity(String name, Position position, Direction direction, World world){
-        super(name, position, true, 10, world);
+    public MovableEntity(String name, Position position, Direction direction){
+        super(name, position, true, 10);
         this.direction = direction;
     }
 

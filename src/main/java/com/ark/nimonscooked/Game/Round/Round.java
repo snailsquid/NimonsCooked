@@ -19,8 +19,8 @@ public class Round {
 
     public Round(){
         System.out.println(this);
-        playerManager = new PlayerManager(PLAYER_COUNT);
         worldManager = new WorldManager(this);
+        playerManager = new PlayerManager(PLAYER_COUNT);
         orderManager = new OrderManager();
         scoreManager = new ScoreManager();
         elements = new ArrayList<>();

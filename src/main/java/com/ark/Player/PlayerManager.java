@@ -8,23 +8,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlayerManager {
-    static private PlayerEntity activePlayerEntity;
-    private List<PlayerEntity> playerEntities = new ArrayList<>();
-    private final World world;
+    static private Player activePlayer;
+    private List<Player> players = new ArrayList<>();
 
-    public PlayerManager(int amount, World world){
-        this.world = world;
+    public PlayerManager(int amount){
         System.out.println(amount);
         for(int i = 0; i<amount; i++){
             String name = "Joe"+i;
             System.out.println("Spawning "+name);
             players.add(new Player(name, new Position(0,i+1), Direction.Left));
         }
-        activePlayerEntity = playerEntities.getFirst();
+        activePlayer = players.getFirst();
     }
 
-    public List<PlayerEntity> getPlayers(){return playerEntities;}
-    static public PlayerEntity getActivePlayer(){
-        return activePlayerEntity;
+    public List<Player> getPlayers(){return players;}
+    static public Player getActivePlayer(){
+        return activePlayer;
     }
 }
