@@ -51,4 +51,5 @@ public class Player extends MovableEntity {
         inventory.setSlot(e.getItem());
         System.out.println("picked up " + e.getName());
     }
+    public static int getLastId(){return lastId;}
 }
