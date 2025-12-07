@@ -19,14 +19,14 @@ public class Round {
 
     public Round(){
         System.out.println(this);
-        playerManager = new PlayerManager(PLAYER_COUNT, WorldManager.getCurrentWorld());
-        worldManager = new WorldManager();
+        worldManager = new WorldManager(this);
+        playerManager = new PlayerManager(PLAYER_COUNT);
         orderManager = new OrderManager();
         scoreManager = new ScoreManager();
         elements = new ArrayList<>();
     }
     public void begin(){
-        worldManager.switchMap(new SushiMap(50, 50));
+        worldManager.switchMap(new SushiMap(worldManager, 50, 50));
     }
     public void end(){
         
@@ -36,4 +36,6 @@ public class Round {
     public List<UIElement> getUIElements(){
         return elements;
     }
+    public WorldManager getWorldManager(){return worldManager;}
+    public PlayerManager getPlayerManager() {return playerManager;}
 }

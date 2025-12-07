@@ -1,6 +1,7 @@
 package Input;
 
-import com.ark.Player.Movement;
+import com.ark.Player.Actions.Action;
+import com.ark.Player.Actions.DropPickupAction;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 
@@ -13,7 +14,9 @@ public class InputManager {
     public InputManager(){
         InputControls wasd = new MovementInputControls(KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D);
         InputControls arrows = new MovementInputControls(KeyCode.UP, KeyCode.DOWN, KeyCode.LEFT, KeyCode.RIGHT);
+        InputControl dropPickup = new InputControl(KeyCode.J, new DropPickupAction(), "drop_pickup");
         registerControl(wasd);
+        registerControl(dropPickup);
     }
     public void setupControls(Scene scene){
         scene.setOnKeyPressed(e->{

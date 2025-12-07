@@ -8,18 +8,17 @@ public class Entity implements Renderable {
     protected Position position;
     protected boolean blocking;
     protected int layer;
-    public final World world;
+    protected World world;
 
-    public Entity(World world){
-        this("entity", new Position(0,0), false, 1, world);
+    public Entity(){
+        this("entity", new Position(0,0), false, 1);
     }
 
-    public Entity(String name, Position position, boolean blocking, int layer, World world){
+    public Entity(String name, Position position, boolean blocking, int layer){
         this.name = name;
         this.position = position;
         this.blocking = blocking;
         this.layer = layer;
-        this.world = world;
         NimonsCooked.getRenderManager().addEntity(this);
     }
 
@@ -34,5 +33,9 @@ public class Entity implements Renderable {
         return layer;
     }
     public String getName() {return name;}
-
+    public void setWorld(World world){this.world = world;}
+    @SuppressWarnings("unchecked")
+    protected final <T extends Entity> Class<T> getConcreteClass() {
+        return (Class<T>) this.getClass();
+    }
 }

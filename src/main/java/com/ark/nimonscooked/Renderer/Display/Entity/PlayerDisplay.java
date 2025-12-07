@@ -19,9 +19,7 @@ public class PlayerDisplay extends EntityDisplay {
         gc.setGlobalAlpha(1.0);
         if(entity.getName().equals("Joe0")){
             gc.setFill(Color.BLUE);
-            System.out.println("p1");
-        }else {gc.setFill(Color.RED); System.out.println("p2");};
-        System.out.println(entity.getName() + " : " +p);
+        }else {gc.setFill(Color.RED); };
         gc.fillRect(p.x*size, p.y*size, size, size);
     }
 }
