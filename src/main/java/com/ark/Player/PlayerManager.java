@@ -18,9 +18,8 @@ public class PlayerManager {
         activePlayer = players.getFirst();
     }
 
+    public List<Player> getPlayers(){return players;}
     static public Player getActivePlayer(){
         return activePlayer;
     }
-
-
 }

@@ -11,8 +11,10 @@ public abstract class World {
     protected List<Recipe> allowedRecipes;
     protected final int WIDTH, HEIGHT;
     protected static Camera activeCamera;
+    protected final WorldManager worldManager;
 
-    public World(int width, int height){
+    public World(WorldManager worldManager, int width, int height){
+        this.worldManager = worldManager;
         WIDTH = width;
         HEIGHT = height;
         for(int i = 0; i < WIDTH; i++){
@@ -29,6 +31,16 @@ public abstract class World {
     public Tile getTile(int x, int y){
         return layout.get(x).get(y);
     }
+    public Tile getTile(Position p){
+        return layout.get((int)p.x).get((int)p.y);
+    }
+    public static <T extends Entity> T spawn(T entity){
+        return spawn(WorldManager.getCurrentWorld(), entity);
+    }
+    public static <T extends Entity> T spawn(World world, T entity){
+        entity.setWorld(world);
+        return world.getTile(entity.position).setEntity(entity.getConcreteClass(),entity);
+    };
     public abstract void load();
     public abstract void unload();
     public abstract void importLayout();

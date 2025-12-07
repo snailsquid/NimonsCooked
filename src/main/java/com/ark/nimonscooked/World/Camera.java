@@ -29,7 +29,7 @@ public class Camera extends Rectangle{
         Set<Entity> result = new HashSet<Entity>();
 
         for(Entity entity: elements){
-            if(this.isInBounds(entity.getPosition())){
+            if(this.isInBounds(entity.getPosition()) && entity.world != null && this.WORLD == entity.world){
                 result.add(entity);
             }
         }

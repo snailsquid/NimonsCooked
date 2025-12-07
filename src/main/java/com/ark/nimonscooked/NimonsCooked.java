@@ -27,7 +27,9 @@ public class NimonsCooked extends Application {
         StackPane root = new StackPane();
         renderManager = new RenderManager(WIDTH, HEIGHT);
         roundManager = new RoundManager();
-        roundManager.beginRound(new Round());
+
+        Round round = new Round();
+        roundManager.beginRound(round);
 
         Canvas canvas = renderManager.getCanvas();
 

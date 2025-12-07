@@ -8,6 +8,7 @@ public class Entity implements Renderable {
     protected Position position;
     protected boolean blocking;
     protected int layer;
+    protected World world;
 
     public Entity(){
         this("entity", new Position(0,0), false, 1);
@@ -31,5 +32,10 @@ public class Entity implements Renderable {
         return layer;
     }
     public String getName() {return name;}
-
+    public void setWorld(World world){this.world = world;}
+    @SuppressWarnings("unchecked")
+    protected final <T extends Entity> Class<T> getConcreteClass() {
+        // The cast is performed ONLY here, where it is centralized.
+        return (Class<T>) this.getClass();
+    }
 }
