@@ -1,6 +1,6 @@
 package com.ark.nimonscooked.Interactable;
 
-import com.ark.Player.Player;
+import com.ark.Player.PlayerEntity;
 import com.ark.nimonscooked.World.Entity;
 import com.ark.nimonscooked.World.Position;
 

@@ -1,10 +1,9 @@
 package com.ark.nimonscooked.Renderer.Display;
 
-import com.ark.Player.Player;
+import com.ark.Player.PlayerEntity;
 import com.ark.nimonscooked.Item.ItemEntity;
 import com.ark.nimonscooked.Renderer.Display.Entity.EntityDisplay;
 import com.ark.nimonscooked.Renderer.Display.Entity.ItemDisplay;
-import com.ark.nimonscooked.Renderer.Display.Entity.MiscDisplay;
 import com.ark.nimonscooked.Renderer.Display.Entity.PlayerDisplay;
 import com.ark.nimonscooked.Renderer.Renderable;
 import com.ark.nimonscooked.World.Entity;
@@ -21,7 +20,7 @@ public class EntityDisplayFactory implements DisplayFactory<EntityDisplay> {
         if(!(r instanceof Entity)){
             throw new RenderableMismatchException();
         }
-        if(r instanceof Player e) {
+        if(r instanceof PlayerEntity e) {
             ret = new PlayerDisplay(e);
         }else if(r instanceof ItemEntity e){
             ret = new ItemDisplay(e);

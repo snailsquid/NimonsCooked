@@ -1,6 +1,5 @@
 package com.ark.nimonscooked.Renderer.Display.Entity;
 
-import com.ark.Player.Player;
 import com.ark.nimonscooked.Renderer.GameRenderer;
 import com.ark.nimonscooked.World.Entity;
 import com.ark.nimonscooked.World.Position;

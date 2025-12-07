@@ -1,6 +1,6 @@
 package com.ark.nimonscooked.World.Maps;
 
-import com.ark.Player.Player;
+import com.ark.Player.PlayerEntity;
 import com.ark.Player.PlayerManager;
 import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.Item.Item;

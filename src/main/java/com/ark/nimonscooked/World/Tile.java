@@ -26,6 +26,9 @@ public class Tile {
 
         return prev;
     }
+    public <T extends Entity> void removeEntity(Class<T> type){
+        entities.remove(type);
+    }
     public <T extends Entity> T pickupEntity(Class<T> type){
         return setEntity(type, null);
     }

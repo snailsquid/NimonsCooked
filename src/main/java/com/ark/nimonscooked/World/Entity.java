@@ -28,7 +28,7 @@ public class Entity implements Renderable {
     public Position getPosition(){
         return position;
     }
-    public void setPosition(Position p){position = p;}
+    public void setPosition(Position p) {position = p;}
     public int getLayer(){
         return layer;
     }

@@ -5,6 +5,7 @@ import com.ark.nimonscooked.Interactable.InteractableEntity;
 import com.ark.nimonscooked.World.Entity;
 import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.WorldManager;
+import com.ark.nimonscooked.World.World;
 
 public class ItemEntity extends InteractableEntity {
     private Item item;
