@@ -36,9 +36,9 @@ public class Player extends MovableEntity {
         if(inventory.hasItem()){
             Tile front = getFrontTile();
             if(front == null) return;
-            BlockEntity b = front.getEntity(BlockEntity.class);
-            if(b!=null)
-                b.dropPickup(this);
+            Entity b = front.getEntity(BlockEntity.class);
+            if(b instanceof BlockEntity be)
+                be.dropPickup(this);
         }
     }
 
@@ -53,10 +53,12 @@ public class Player extends MovableEntity {
     private void pickup(){
         Tile t = getFrontTile();
         if(t == null) return;
-        ItemEntity e = t.pickupEntity(ItemEntity.class);
-        if(e == null) return;
-        inventory.setSlot(e.getItem());
-        System.out.println("picked up " + e.getName());
+        Entity e = t.getEntity(ItemEntity.class);
+        if(e instanceof ItemEntity ie) {
+            t.pickupEntity(ItemEntity.class);
+            inventory.setSlot(ie.getItem());
+            System.out.println("picked up " + e.getName());
+        }
     }
 
     public PlayerInventory getInventory(){return inventory;}
