@@ -2,6 +2,7 @@ package com.ark.Player;
 
 import com.ark.Player.Actions.Action;
 import com.ark.nimonscooked.Interactable.BlockEntity;
+import com.ark.nimonscooked.Interactable.InteractableEntity;
 import com.ark.nimonscooked.Item.Inventory;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.ItemEntity;
@@ -30,23 +31,34 @@ public class Player extends MovableEntity {
 
     public void dropPickup(){
         // only drop pickup first
-        Item item = inventory.getSlot().takeItem();
-        pickup();
-        drop(item);
-        if(inventory.hasItem()){
-            Tile front = getFrontTile();
-            if(front == null) return;
-            Entity b = front.getEntity(BlockEntity.class);
-            if(b instanceof BlockEntity be)
+        Item item = inventory.getSlot().peek();
+        Tile front = getFrontTile();
+        if(front == null) return;
+        Entity e = front.getEntity(InteractableEntity.class);
+        System.out.println(e);
+        if(e instanceof ItemEntity){
+            pickup();
+            drop(item);
+        }else if(e instanceof BlockEntity be){
+            if(inventory.hasItem()){
+                System.out.println("Dirop pick up");
+                if(be.canDrop(item)){
+                    be.dropPickup(this);
+                }
+            }else{
+                System.out.println("Drop pick up");
                 be.dropPickup(this);
+            }
+        }else if(e == null){
+            drop(item);
+            inventory.getSlot().takeItem();
         }
     }
 
-    private void drop(Item item){
-        if(item == null) return;
+    private boolean drop(Item item){
+        if(item == null) return false;
         ItemEntity e = new ItemEntity(item, getFrontPosition());
-        World.spawn(world, e);
-        System.out.println("dropped " + e.getName());
+        return World.spawn(world, e);
     }
 
 

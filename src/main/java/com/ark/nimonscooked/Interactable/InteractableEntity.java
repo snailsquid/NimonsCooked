@@ -1,6 +1,7 @@
 package com.ark.nimonscooked.Interactable;
 
 import com.ark.Player.Player;
+import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.World.Entity;
 import com.ark.nimonscooked.World.Position;
 
@@ -11,4 +12,5 @@ public abstract class InteractableEntity extends Entity {
 
     public void interact(Player player){};
     public void dropPickup(Player player){};
+    public boolean canDrop(Item item){return false;};
 }

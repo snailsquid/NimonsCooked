@@ -1,6 +1,7 @@
 package com.ark.nimonscooked.Interactable.Storage;
 
 import com.ark.Player.Player;
+import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Items.Plate;
 import com.ark.nimonscooked.World.Position;
 
@@ -34,5 +35,10 @@ public class PlateStorage extends Storage<Plate>{
         Plate p = take();
         if(p == null) return;
         player.getInventory().setSlot(p);
+    }
+
+    @Override
+    public boolean canDrop(Item item) {
+        return item instanceof Plate;
     }
 }

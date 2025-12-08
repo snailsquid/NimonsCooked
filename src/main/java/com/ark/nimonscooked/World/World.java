@@ -47,18 +47,19 @@ public abstract class World {
         getTile(destination).setEntity(e.getConcreteClass(), e);
         e.setPosition(destination);
     }
-    public static <T extends Entity> Entity spawn(T entity){
+    public static <T extends Entity> boolean spawn(T entity){
         return spawn(WorldManager.getCurrentWorld(), entity);
     }
-    public static <T extends Entity> Entity spawn(World world, T entity){
+    public static <T extends Entity> boolean spawn(World world, T entity){
         entity.setWorld(world);
         Tile t = world.getTile(entity.position);
+        if(t == null) return false;
         Entity e = t.setEntity(entity.getConcreteClass(), entity);
         if(e != null){
             System.out.println("There's already "+e.getName()+" in this location, overriding");
         }
         System.out.println("Spawned "+ entity.getName() + " at "+ entity.getPosition());
-        return e;
+        return true;
     };
     public abstract void load();
     public abstract void unload();
