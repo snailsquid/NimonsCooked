@@ -1,6 +1,8 @@
 package com.ark.Player;
 
 import com.ark.Player.Actions.Action;
+import com.ark.nimonscooked.Interactable.BlockEntity;
+import com.ark.nimonscooked.Item.Inventory;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.ItemEntity;
 import com.ark.nimonscooked.Item.PlayerInventory;
@@ -28,11 +30,16 @@ public class Player extends MovableEntity {
 
     public void dropPickup(){
         // only drop pickup first
-        boolean hasItem = inventory.hasItem();
-        boolean hasFront = getFrontTile().getEntity(ItemEntity.class) != null;
         Item item = inventory.getSlot().takeItem();
         pickup();
         drop(item);
+        if(inventory.hasItem()){
+            Tile front = getFrontTile();
+            if(front == null) return;
+            BlockEntity b = front.getEntity(BlockEntity.class);
+            if(b!=null)
+                b.dropPickup(this);
+        }
     }
 
     private void drop(Item item){
@@ -51,4 +58,6 @@ public class Player extends MovableEntity {
         inventory.setSlot(e.getItem());
         System.out.println("picked up " + e.getName());
     }
+
+    public PlayerInventory getInventory(){return inventory;}
 }

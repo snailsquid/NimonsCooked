@@ -1,6 +1,7 @@
 package com.ark.nimonscooked.World.Maps;
 
 import com.ark.Player.Player;
+import com.ark.nimonscooked.Interactable.Storage.PlateStorage;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.ItemEntity;
 import com.ark.nimonscooked.Item.Items.TestItem;
@@ -24,6 +25,7 @@ public class SushiMap extends World {
         for(Player p : players){
             spawn(this, p);
         }
+        spawn(this, new PlateStorage(new Position(5,0),4));
     }
 
     @Override

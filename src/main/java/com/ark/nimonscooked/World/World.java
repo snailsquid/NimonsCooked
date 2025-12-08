@@ -1,6 +1,8 @@
 package com.ark.nimonscooked.World;
 
 import com.ark.nimonscooked.Game.Order.Recipe;
+import com.ark.nimonscooked.Interactable.BlockEntity;
+import com.ark.nimonscooked.Item.ItemEntity;
 import javafx.geometry.Pos;
 
 import java.util.ArrayList;
@@ -50,7 +52,12 @@ public abstract class World {
     public static <T extends Entity> T spawn(World world, T entity){
         entity.setWorld(world);
         Tile t = world.getTile(entity.position);
-        T e = t.setEntity(entity.getConcreteClass(), entity);
+        T e = null;
+        if(entity instanceof ItemEntity ie){
+            e = (T) t.setEntity(ItemEntity.class, ie);
+        }else if(entity instanceof BlockEntity be){
+            e = (T) t.setEntity(BlockEntity.class, be);
+        }
         if(e != null){
             System.out.println("There's already "+e.getName()+" in this location, overriding");
         }
