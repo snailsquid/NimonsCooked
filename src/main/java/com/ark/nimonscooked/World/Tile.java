@@ -37,7 +37,7 @@ public class Tile {
         for(Map.Entry<Class<? extends Entity>, Entity> entry: entities.entrySet()){
             Entity e = entry.getValue();
             if(e==null) continue;
-            if(e.isBlocking()) {System.out.println(e.getName()+e.getPosition());return true;}
+            if(e.isBlocking()) {System.out.println(e);return true;}
         }
         return false;
     }

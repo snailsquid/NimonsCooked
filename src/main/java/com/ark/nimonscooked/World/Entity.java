@@ -38,6 +38,12 @@ public class Entity implements Renderable {
     }
     public String getName() {return name;}
     public void setWorld(World world){this.world = world;}
+
+    @Override
+    public String toString() {
+        return getName()+getPosition();
+    }
+
     @SuppressWarnings("unchecked")
     protected final <T extends Entity> Class<T> getConcreteClass() {
         return (Class<T>) getTileClass(this.getClass());

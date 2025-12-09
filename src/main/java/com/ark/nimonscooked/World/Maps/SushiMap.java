@@ -1,6 +1,7 @@
 package com.ark.nimonscooked.World.Maps;
 
 import com.ark.nimonscooked.Game.Order.Recipe;
+import com.ark.nimonscooked.Item.Items.Utensil.*;
 import com.ark.nimonscooked.World.Environment.Wall;
 import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.Tile;
@@ -86,10 +87,11 @@ public class SushiMap extends World implements Map {
                 int colCount = 0;
                 for (int i = 1; i < parts.length && colCount < WIDTH; i++) {
                     String cell = parts[i].trim();
-                    if (!cell.isEmpty() && cell.length() > 0) {
+                    if (!cell.isEmpty()) {
                         char symbol = cell.charAt(0);
+                        String argument = cell.substring(1);
                         Position pos = new Position(colCount, rowCount);
-                        spawnEntityForSymbol(symbol, pos);
+                        spawnEntityForSymbol(symbol, pos, argument);
                         colCount++;
                     }
                 }
@@ -123,7 +125,7 @@ public class SushiMap extends World implements Map {
         }
         return lines;
     }
-    private void spawnEntityForSymbol(char symbol, Position pos) {
+    private void spawnEntityForSymbol(char symbol, Position pos, String argument) {
         com.ark.nimonscooked.World.Entity entity = null;
 
         switch (symbol) {
@@ -137,7 +139,22 @@ public class SushiMap extends World implements Map {
                 entity = registerStation(new CuttingStation(pos));
                 break;
             case 'R':
-                entity = registerStation(new CookingStation(pos));
+                if(!argument.isBlank()){
+                    CookingDevice utensil;
+                    if(argument.equals("pot")){
+                        utensil = new BoilingPot();
+                    }else if(argument.equals("pan")){
+                        utensil = new FryingPan();
+                    }else if(argument.equals("oven")){
+                        utensil = new Oven();
+                    }else {
+                        System.out.println("ERR utensil undefined");
+                        utensil = new Oven();
+                    }
+                    entity = registerStation(new CookingStation(pos, utensil));
+                }else{
+                    entity = registerStation(new CookingStation(pos));
+                }
                 break;
             case 'S':
                 entity = registerStation(new ServingCounter(pos));
@@ -146,10 +163,14 @@ public class SushiMap extends World implements Map {
                 entity = registerStation(new WashingStation(pos));
                 break;
             case 'I':
-                entity = registerStation(new IngredientStorage("carrot", pos)); // TODO: Make this dynamic
+                String ingredientName = "rice";
+                if(!argument.isBlank()) ingredientName = argument;
+                entity = registerStation(new IngredientStorage(ingredientName, pos));
                 break;
             case 'P':
-                entity = registerStation(new PlateStorage(pos, 5));
+                int initialPlates = 5;
+                if(!argument.isBlank()) initialPlates = Integer.parseInt(argument);
+                entity = registerStation(new PlateStorage(pos, initialPlates));
                 break;
             case 'T':
                 entity = registerStation(new TrashStation(pos));
