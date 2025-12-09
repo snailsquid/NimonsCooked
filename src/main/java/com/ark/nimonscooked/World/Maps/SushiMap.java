@@ -18,7 +18,7 @@ public class SushiMap extends World {
 
     @Override
     public void load() {
-        Item test = new TestItem("Test3000");
+        Item test = new TestItem("Rice");
         spawn(this, new ItemEntity(test, new Position(2,2)));
         List<Player> players = worldManager.getRound().getPlayerManager().getPlayers();
         for(Player p : players){
