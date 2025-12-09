@@ -11,11 +11,13 @@ import java.util.List;
 public class PlayerManager {
     static private int activePlayerId;
     private static List<Player> players = new ArrayList<>();
+    private static PlayerManager instance;
 
     public PlayerManager(){
         activePlayerId = 0;
     }
 
+    public static PlayerManager getInstance() {return instance;}
     public List<Player> getPlayers(){return players;}
     public void spawnPlayers(){
         World world = WorldManager.getCurrentWorld();

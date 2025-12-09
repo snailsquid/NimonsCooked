@@ -23,6 +23,7 @@ public class RenderManager {
         gameRenderer = new GameRenderer(this, width, height, new Position(0,0));
         canvas = new Canvas();
         gameRenderer.setGraphicsContext(canvas.getGraphicsContext2D());
+        uiRenderer.setGraphicsContext(canvas.getGraphicsContext2D());
     }
 
     public void renderGame(){

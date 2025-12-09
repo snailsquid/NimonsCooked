@@ -52,4 +52,6 @@ public class Player extends MovableEntity {
         System.out.println("picked up " + e.getName());
     }
     public static int getLastId(){return lastId;}
+
+    public PlayerInventory getInventory(){return inventory;}
 }

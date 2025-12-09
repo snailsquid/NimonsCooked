@@ -3,6 +3,7 @@ package com.ark.nimonscooked.Game.Round;
 import com.ark.Player.PlayerManager;
 import com.ark.nimonscooked.Game.Order.OrderManager;
 import com.ark.nimonscooked.Game.Score.ScoreManager;
+import com.ark.nimonscooked.UI.HeldItemUI;
 import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.World.Maps.SushiMap;
 import com.ark.nimonscooked.World.WorldManager;
@@ -24,6 +25,9 @@ public class Round {
         orderManager = new OrderManager();
         scoreManager = new ScoreManager();
         elements = new ArrayList<>();
+
+        elements.add(new HeldItemUI());
+
     }
     public void begin(){
         worldManager.switchMap(new SushiMap(worldManager));
