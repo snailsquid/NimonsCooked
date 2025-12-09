@@ -6,4 +6,5 @@ public interface Station {
     Item work(Item item);
 
     Item take();
+    boolean canWork(Item item);
 }

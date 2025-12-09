@@ -20,4 +20,9 @@ public class AssemblyStation extends StationEntity implements Station {
         // TODO: Implement take from inventory
         return null;
     }
+
+    @Override
+    public boolean canWork(Item item) {
+        return true;
+    }
 }

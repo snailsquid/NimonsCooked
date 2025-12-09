@@ -19,4 +19,9 @@ public class TrashStation extends StationEntity implements Station {
     public Item take() {
         return null;
     }
+
+    @Override
+    public boolean canWork(Item item) {
+        return true;
+    }
 }

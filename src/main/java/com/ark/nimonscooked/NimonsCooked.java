@@ -14,6 +14,8 @@ import javafx.stage.Stage;
 
 import javax.annotation.processing.ProcessingEnvironment;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import static javafx.scene.paint.Color.BLUE;
 
@@ -22,6 +24,8 @@ public class NimonsCooked extends Application {
     private RoundManager roundManager;
     private InputManager inputManager;
     private static double WIDTH = 640, HEIGHT = 480;
+    private static List<Updatable> updateList = new ArrayList<>();
+
     @Override
     public void start(Stage stage) throws IOException {
         StackPane root = new StackPane();
@@ -69,6 +73,9 @@ public class NimonsCooked extends Application {
     }
 
     private void update(double dt){
+        for(Updatable u : updateList){
+            u.update(dt);
+        }
     }
 
     private void render(){
@@ -77,5 +84,9 @@ public class NimonsCooked extends Application {
 
     public static RenderManager getRenderManager(){
         return renderManager;
+    }
+
+    public static void registerUpdate(Updatable updatable){
+        updateList.add(updatable);
     }
 }

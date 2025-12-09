@@ -6,6 +6,7 @@ import java.util.Objects;
 
 public class Ingredient extends Item {
     IngredientState state;
+    double cookPercentage;
     public Ingredient(String name){
         this.name = name;
         state = IngredientState.RAW;
@@ -34,5 +35,20 @@ public class Ingredient extends Item {
     @Override
     public int hashCode() {
         return name.hashCode();
+    }
+
+    public double getCookPercentage(){
+        return cookPercentage;
+    }
+    public void setCookPercentage(float cookPercentage){
+        System.out.println("Cooking "+getName()+" ("+cookPercentage*100+").");
+        this.cookPercentage = cookPercentage;
+    }
+
+    public IngredientState getState() {
+        return state;
+    }
+    public void setState(IngredientState state){
+        this.state = state;
     }
 }

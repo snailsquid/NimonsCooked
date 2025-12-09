@@ -1,25 +1,75 @@
 package com.ark.nimonscooked.World.Station;
 
+import com.ark.Player.Player;
 import com.ark.nimonscooked.Item.Item;
+import com.ark.nimonscooked.Item.Items.Ingredient;
+import com.ark.nimonscooked.Item.Items.IngredientState;
+import com.ark.nimonscooked.Item.Items.Utensil.BoilingPot;
 import com.ark.nimonscooked.Item.Items.Utensil.CookingDevice;
-import com.ark.nimonscooked.Item.Items.Utensil.KitchenUtensil;
+import com.ark.nimonscooked.Item.Items.Utensil.FryingPan;
+import com.ark.nimonscooked.NimonsCooked;
+import com.ark.nimonscooked.Timer.Timer;
+import com.ark.nimonscooked.Updatable;
 import com.ark.nimonscooked.World.Position;
 
-public class CookingStation extends StationEntity implements Station {
+public class CookingStation extends StationEntity implements Station, Updatable {
     CookingDevice placedDevice;
+
+    final static int BURNED_TIME = 24;
+    final static int COOKED_TIME = 12;
+
+    Timer cookTimer;
+    Timer burnTimer;
+
     public CookingStation(Position position) {
         super("Cooking Station", WorkstationType.COOKING, position);
+        NimonsCooked.registerUpdate(this);
     }
     public CookingStation(Position position, CookingDevice device){
         super("Cooking Station", WorkstationType.PLATE_STORAGE, position);
+        NimonsCooked.registerUpdate(this);
         placedDevice = device;
     }
 
     @Override
+    public boolean canDrop(Item item) {
+        return item instanceof Ingredient ingredient && placedDevice != null && placedDevice.getIngredient() == null;
+    }
+
+    @Override
+    public void dropPickup(Player player) {
+        Item item = player.getInventory().getSlot().peek();
+        if(!canDrop(item)) return;
+
+        Ingredient ingredient = (Ingredient) item;
+        placedDevice.addItem(ingredient);
+        player.getInventory().getSlot().takeItem();
+        startCooking();
+    }
+
+    @Override
+    public boolean canWork(Item item) {
+        return item instanceof BoilingPot || item instanceof FryingPan;
+    }
+
+    @Override
     public Item work(Item item) {
-        // TODO: Implement cooking logic
-        System.out.println("Cooking item: " + item);
+        if(!canWork(item)){
+            System.out.println("Cant work with "+item);
+            return null;
+        }
+
+        placedDevice = (CookingDevice) item;
+        startCooking();
         return item;
+    }
+
+
+    private void startCooking(){
+        cookTimer = new Timer(COOKED_TIME*1000, "Cook");
+        burnTimer = new Timer(BURNED_TIME*1000, "Burn");
+        cookTimer.start();
+        burnTimer.start();
     }
 
     @Override
@@ -31,5 +81,20 @@ public class CookingStation extends StationEntity implements Station {
     @Override
     public String toString() {
         return name+" ("+placedDevice.getName()+")"+getPosition();
+    }
+
+    @Override
+    public void update(double dt) {
+        if(placedDevice == null || placedDevice.getIngredient() == null || burnTimer == null)return;
+
+        Ingredient ingredient = placedDevice.getIngredient();
+        IngredientState ingredientState = ingredient.getState();
+        if(burnTimer.isTimeUp() && ingredientState != IngredientState.BURNED){
+            ingredient.setState(IngredientState.BURNED);
+        }else if(cookTimer.isTimeUp() && ingredientState != IngredientState.COOKED && ingredientState != IngredientState.BURNED){
+            ingredient.setState(IngredientState.COOKED);
+        }
+
+        placedDevice.getIngredient().setCookPercentage( (float) burnTimer.getElapsedTime() /COOKED_TIME*1000);
     }
 }

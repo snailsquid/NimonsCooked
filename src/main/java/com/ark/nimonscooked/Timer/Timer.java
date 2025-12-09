@@ -13,16 +13,18 @@ public class Timer {
     // State tracking variables
     private long startTime;
     private long remainingDelay;
+    private final long initialDelay;
     private volatile boolean isPaused = false;
 
     private String reason;
-    private boolean isTimeUp = false;
+    private volatile boolean isTimeUp = false;
 
-    public Timer(long durationSeconds) {
-        this.remainingDelay = durationSeconds;
+    public Timer(long durationMilis) {
+        initialDelay = durationMilis;
+        this.remainingDelay = durationMilis;
     }
-    public Timer(long durationSeconds, String reason) {
-        this.remainingDelay = durationSeconds;
+    public Timer(long durationMilis, String reason) {
+        this(durationMilis);
         this.reason = reason;
     }
 
@@ -31,7 +33,7 @@ public class Timer {
             return;
         }
 
-        System.out.println("Starting timer ("+ reason+") for " + remainingDelay + " seconds.");
+        System.out.println("Starting timer ("+ reason+") for " + remainingDelay + " milliseconds.");
         startTime = System.currentTimeMillis();
         isPaused = false;
 
@@ -44,7 +46,7 @@ public class Timer {
         timerFuture = scheduler.schedule(
                 finalTask,
                 remainingDelay,
-                TimeUnit.SECONDS
+                TimeUnit.MILLISECONDS
         );
     }
 
@@ -68,5 +70,13 @@ public class Timer {
 
     public boolean isTimeUp(){
         return isTimeUp;
+    }
+    public long getInitialDelay(){
+        return initialDelay;
+    }
+
+    public long getElapsedTime() {
+        System.out.println(System.currentTimeMillis()-startTime+"ms");
+        return System.currentTimeMillis()-startTime;
     }
 }

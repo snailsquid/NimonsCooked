@@ -8,6 +8,7 @@ import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.ItemEntity;
 import com.ark.nimonscooked.Item.PlayerInventory;
 import com.ark.nimonscooked.World.*;
+import com.ark.nimonscooked.World.Station.Station;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -41,12 +42,10 @@ public class Player extends MovableEntity {
             drop(item);
         }else if(e instanceof BlockEntity be){
             if(inventory.hasItem()){
-                System.out.println("Dirop pick up");
                 if(be.canDrop(item)){
                     be.dropPickup(this);
                 }
             }else{
-                System.out.println("Drop pick up");
                 be.dropPickup(this);
             }
         }else if(e == null){
@@ -61,6 +60,16 @@ public class Player extends MovableEntity {
         return World.spawn(world, e);
     }
 
+    public void use(){
+        Tile front = getFrontTile();
+        if(front == null) return;
+        Entity entity = front.getEntity(BlockEntity.class);
+        if(!(entity instanceof Station station)) return;
+        Item item = inventory.getSlot().peek();
+        if(station.canWork(item)){
+            station.work(item);
+        }
+    }
 
     private void pickup(){
         Tile t = getFrontTile();

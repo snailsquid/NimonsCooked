@@ -3,6 +3,7 @@ package com.ark.nimonscooked.Item.Items.Utensil;
 import com.ark.nimonscooked.Item.Inventory;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.Stack;
@@ -21,5 +22,8 @@ public class Dish {
             return contents.add(ingredient);
         }
         return false;
+    }
+    public Set<Ingredient> getContents(){
+        return Collections.unmodifiableSet(contents);
     }
 }
