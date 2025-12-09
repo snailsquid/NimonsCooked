@@ -1,10 +1,17 @@
 package com.ark.nimonscooked.World;
 
+import com.ark.nimonscooked.Game.Round.Round;
+import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.World.Maps.SushiMap;
 
 public class WorldManager {
     private static World currentWorld;
+    private final Round round;
     public WorldManager(){
+        this(RoundManager.getActiveRound());
+    }
+    public WorldManager(Round round){
+        this.round = round;
     }
 
     public void switchMap(World world){
@@ -13,4 +20,5 @@ public class WorldManager {
     public static World getCurrentWorld(){
         return currentWorld;
     }
+    public Round getRound(){return round;}
 }

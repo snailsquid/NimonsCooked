@@ -5,12 +5,12 @@ import com.ark.nimonscooked.World.Entity;
 import com.ark.nimonscooked.World.Position;
 
 public abstract class InteractableEntity extends Entity {
-    protected InteractableEntity() {
-        super();
+    public InteractableEntity(String name, Position position, boolean blocking, int layer) {
+        super(name, position, blocking, layer);
     }
 
-    protected InteractableEntity(String name, Position position, boolean blocking, int layer) {
-        super(name, position, blocking, layer);
+    protected InteractableEntity() {
+        super();
     }
 
     public abstract void interact(Player player);

@@ -17,7 +17,9 @@ public class PlayerDisplay extends EntityDisplay {
         double size = GameRenderer.getTileSize();
         Position p = entity.getPosition();
         gc.setGlobalAlpha(1.0);
-        gc.setFill(Color.BLUE);
+        if(entity.getName().equals("Joe0")){
+            gc.setFill(Color.BLUE);
+        }else {gc.setFill(Color.RED); };
         gc.fillRect(p.x*size, p.y*size, size, size);
     }
 }

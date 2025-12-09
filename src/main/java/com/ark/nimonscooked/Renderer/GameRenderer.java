@@ -38,8 +38,6 @@ public class GameRenderer extends Renderer<Entity> {
         if(gc == null){
             throw new NullPointerException("Graphics Context is null, set it first before rendering");
         }
-        Position p = entity.getPosition();
-        clear();
         factory.create(entity).draw(gc);
     }
 
@@ -51,6 +49,7 @@ public class GameRenderer extends Renderer<Entity> {
 
     public List<Entity> entitiesToRender;
     public void renderGame(Camera camera){
+        clear();
         Set<Entity> entities = camera.intersectViewport(entitiesToRender);
         for(Entity entity: entities){
             render(entity);

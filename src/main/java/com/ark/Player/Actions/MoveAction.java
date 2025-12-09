@@ -1,9 +1,7 @@
-package Input;
+package com.ark.Player.Actions;
 
 import com.ark.Player.Movement;
 import com.ark.Player.PlayerManager;
-import com.ark.nimonscooked.NimonsCooked;
-import com.ark.nimonscooked.Renderer.RenderManager;
 import com.ark.nimonscooked.World.Direction;
 
 public class MoveAction implements Action {

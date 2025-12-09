@@ -41,4 +41,10 @@ public class Vector {
         x += v.x;
         y += v.y;
     }
+
+    public static Vector add(Vector v1, Vector v2){
+        Vector v = new Vector(v1);
+        v.add(v2);
+        return v;
+    }
 }

@@ -18,8 +18,9 @@ public class Round {
     private final int PLAYER_COUNT = 2;
 
     public Round(){
+        System.out.println(this);
+        worldManager = new WorldManager(this);
         playerManager = new PlayerManager(PLAYER_COUNT);
-        worldManager = new WorldManager();
         orderManager = new OrderManager();
         scoreManager = new ScoreManager();
         elements = new ArrayList<>();
@@ -35,4 +36,6 @@ public class Round {
     public List<UIElement> getUIElements(){
         return elements;
     }
+    public WorldManager getWorldManager(){return worldManager;}
+    public PlayerManager getPlayerManager() {return playerManager;}
 }

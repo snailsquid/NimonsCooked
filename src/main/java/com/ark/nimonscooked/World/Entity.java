@@ -8,6 +8,7 @@ public class Entity implements Renderable {
     protected Position position;
     protected boolean blocking;
     protected int layer;
+    protected World world;
 
     public Entity(){
         this("entity", new Position(0,0), false, 1);
@@ -27,9 +28,14 @@ public class Entity implements Renderable {
     public Position getPosition(){
         return position;
     }
+    public void setPosition(Position p) {position = p;}
     public int getLayer(){
         return layer;
     }
     public String getName() {return name;}
-
+    public void setWorld(World world){this.world = world;}
+    @SuppressWarnings("unchecked")
+    protected final <T extends Entity> Class<T> getConcreteClass() {
+        return (Class<T>) this.getClass();
+    }
 }
