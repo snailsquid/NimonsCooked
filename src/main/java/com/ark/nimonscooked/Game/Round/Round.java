@@ -20,13 +20,13 @@ public class Round {
     public Round(){
         System.out.println(this);
         worldManager = new WorldManager(this);
-        playerManager = new PlayerManager(PLAYER_COUNT);
+        playerManager = new PlayerManager();
         orderManager = new OrderManager();
         scoreManager = new ScoreManager();
         elements = new ArrayList<>();
     }
     public void begin(){
-        worldManager.switchMap(new SushiMap());
+        worldManager.switchMap(new SushiMap(worldManager));
     }
     public void end(){
         

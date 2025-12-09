@@ -24,11 +24,11 @@ public class EntityDisplayFactory implements DisplayFactory<EntityDisplay> {
         if(r instanceof Player e) {
             ret = new PlayerDisplay(e);
         }
-        else if(r instanceof Entity e) {
-            ret = new MiscDisplay(e);
-        }
         else if(r instanceof ItemEntity e){
             ret = new ItemDisplay(e);
+        }
+        else if(r instanceof Entity e) {
+            ret = new MiscDisplay(e);
         }
         return ret;
     }

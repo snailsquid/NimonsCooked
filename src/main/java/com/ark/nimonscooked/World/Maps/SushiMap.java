@@ -6,6 +6,7 @@ import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.Tile;
 import com.ark.nimonscooked.World.World;
 import com.ark.nimonscooked.World.Station.*;
+import com.ark.nimonscooked.World.WorldManager;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -20,15 +21,17 @@ public class SushiMap extends World implements Map {
     public static final int MAP_WIDTH = 14;
     public static final int MAP_HEIGHT = 10;
     private static final String LAYOUT_RESOURCE = "/maps/sushi_map.layout";
-    private final List<Position> chefSpawnPoints = new ArrayList<>();
-    private final java.util.Map<WorkstationType, List<StationEntity>> stationsByType = new EnumMap<>(WorkstationType.class);
+    private final List<Position> chefSpawnPoints;
+    private final java.util.Map<WorkstationType, List<StationEntity>> stationsByType;
 
-    public SushiMap() {
-        this(MAP_WIDTH, MAP_HEIGHT);
+    public SushiMap(WorldManager worldManager) {
+        this(worldManager, MAP_WIDTH, MAP_HEIGHT);
     }
 
-    public SushiMap(int width, int height) {
-        super(width, height);
+    public SushiMap(WorldManager worldManager, int width, int height) {
+        chefSpawnPoints = new ArrayList<>();
+        stationsByType = new EnumMap<>(WorkstationType.class);
+        super(worldManager, width, height);
         name = "SushiMap";
     }
 
