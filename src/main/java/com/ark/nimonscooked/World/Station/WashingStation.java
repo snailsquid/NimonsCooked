@@ -1,0 +1,23 @@
+package com.ark.nimonscooked.World.Station;
+
+import com.ark.nimonscooked.Item.Item;
+import com.ark.nimonscooked.World.Position;
+
+public class WashingStation extends StationEntity implements Station {
+    public WashingStation(Position position) {
+        super("Washing Station", WorkstationType.WASHING, position);
+    }
+
+    @Override
+    public Item work(Item item) {
+        // TODO: Implement washing logic
+        System.out.println("Washing item: " + item);
+        return item;
+    }
+
+    @Override
+    public Item take() {
+        // TODO: Implement take from inventory
+        return null;
+    }
+}

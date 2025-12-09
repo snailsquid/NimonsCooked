@@ -9,5 +9,9 @@ public abstract class InteractableEntity extends Entity {
         super(name, position, blocking, layer);
     }
 
+    protected InteractableEntity() {
+        super();
+    }
+
     public abstract void interact(Player player);
 }

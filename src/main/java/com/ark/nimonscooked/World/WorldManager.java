@@ -1,5 +1,6 @@
 package com.ark.nimonscooked.World;
 
+import com.ark.Player.Player;
 import com.ark.nimonscooked.Game.Round.Round;
 import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.World.Maps.SushiMap;
@@ -16,6 +17,7 @@ public class WorldManager {
 
     public void switchMap(World world){
         currentWorld = world;
+        getRound().getPlayerManager().spawnPlayers();
     }
     public static World getCurrentWorld(){
         return currentWorld;
