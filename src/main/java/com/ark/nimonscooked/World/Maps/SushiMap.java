@@ -146,10 +146,10 @@ public class SushiMap extends World implements Map {
                 entity = registerStation(new WashingStation(pos));
                 break;
             case 'I':
-                entity = registerStation(new IngredientStorage(pos));
+                entity = registerStation(new IngredientStorage("carrot", pos)); // TODO: Make this dynamic
                 break;
             case 'P':
-                entity = registerStation(new PlateStorage(pos));
+                entity = registerStation(new PlateStorage(pos, 5));
                 break;
             case 'T':
                 entity = registerStation(new TrashStation(pos));
