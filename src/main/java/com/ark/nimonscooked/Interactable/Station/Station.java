@@ -6,7 +6,7 @@ import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.World.Position;
 
 public abstract class Station extends InventoryInteractable {
-    public Station(String name, Position position, boolean blocking, int layer) {
+    public Station(String name, Position position) {
         super(name, position);
     }
 

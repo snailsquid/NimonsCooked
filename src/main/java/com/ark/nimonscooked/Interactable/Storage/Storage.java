@@ -10,6 +10,6 @@ public abstract class Storage<T extends Item> extends BlockEntity {
     public Storage(String name, Position position) {
         super(name, position);
     }
-    public abstract void store(T item);
-    public abstract T take();
+    public void store(T item){};
+    public T take(){return null;};
 }
