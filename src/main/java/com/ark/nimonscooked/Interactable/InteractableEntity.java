@@ -13,4 +13,8 @@ public abstract class InteractableEntity extends Entity {
     public void interact(Player player){};
     public void dropPickup(Player player){};
     public boolean canDrop(Item item){return false;};
+    protected InteractableEntity() {
+        super();
+    }
+
 }

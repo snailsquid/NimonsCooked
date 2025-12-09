@@ -3,6 +3,10 @@ package com.ark.nimonscooked.Renderer.Display;
 import com.ark.Player.Player;
 import com.ark.nimonscooked.Interactable.BlockEntity;
 import com.ark.nimonscooked.Item.ItemEntity;
+import com.ark.nimonscooked.Renderer.Display.Entity.EntityDisplay;
+import com.ark.nimonscooked.Renderer.Display.Entity.ItemDisplay;
+import com.ark.nimonscooked.Renderer.Display.Entity.MiscDisplay;
+import com.ark.nimonscooked.Renderer.Display.Entity.PlayerDisplay;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 import com.ark.nimonscooked.Renderer.Display.Entity.*;
 import com.ark.nimonscooked.Renderer.Renderable;
@@ -30,6 +34,9 @@ public class EntityDisplayFactory implements DisplayFactory<EntityDisplay> {
             }
         }else if(r instanceof BlockEntity e){
             ret = new BlockDisplay(e);
+        }
+        else if(r instanceof Entity e) {
+            ret = new MiscDisplay(e);
         }
         return ret;
     }

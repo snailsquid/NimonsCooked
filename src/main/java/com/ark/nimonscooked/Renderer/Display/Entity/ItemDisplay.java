@@ -8,7 +8,6 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class ItemDisplay extends EntityDisplay {
-
     public ItemDisplay(ItemEntity item){
         super(item);
     }

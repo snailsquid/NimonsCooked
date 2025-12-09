@@ -78,4 +78,5 @@ public abstract class World {
         e.setPosition(newPos);
         spawnEntity(type, e);
     }
+    public abstract List<Position> getChefSpawnPoints();
 }
