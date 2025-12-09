@@ -21,7 +21,7 @@ public class NimonsCooked extends Application {
     private static RenderManager renderManager;
     private RoundManager roundManager;
     private InputManager inputManager;
-    private static double WIDTH = 320, HEIGHT = 240;
+    private static double WIDTH = 640, HEIGHT = 480;
     @Override
     public void start(Stage stage) throws IOException {
         StackPane root = new StackPane();

@@ -10,8 +10,10 @@ import java.util.List;
 public class PlayerManager {
     static private int activePlayerId;
     private static List<Player> players = new ArrayList<>();
+    private static PlayerManager instance;
 
     public PlayerManager(int amount){
+        instance = this;
         System.out.println(amount);
         for(int i = 0; i<amount; i++){
             String name = "Joe"+i;
@@ -21,6 +23,7 @@ public class PlayerManager {
         activePlayerId = 0;
     }
 
+    public static PlayerManager getInstance() {return instance;}
     public List<Player> getPlayers(){return players;}
     static public Player getActivePlayer(){
         return players.get(activePlayerId);
