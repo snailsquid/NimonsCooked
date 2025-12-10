@@ -8,6 +8,8 @@ import com.ark.nimonscooked.Renderer.RenderManager;
 import com.ark.nimonscooked.UI.Menu.HowToPlayMenu;
 import com.ark.nimonscooked.UI.Menu.MainMenu;
 import com.ark.nimonscooked.UI.Menu.StageSelectMenu;
+import com.ark.nimonscooked.UI.Menu.ResultMenu;
+import com.ark.nimonscooked.Game.Level.LevelManager;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -34,6 +36,8 @@ public class NimonsCooked extends Application {
     private static StackPane root;
 
     private AnimationTimer timer;
+
+    private int currentLevelIndex = 0;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -65,7 +69,8 @@ public class NimonsCooked extends Application {
     }
 
     public void startGame(int levelIndex) {
-        System.out.println("Memulai Game Level Index: " + levelIndex);
+        this.currentLevelIndex = levelIndex;
+        System.out.println("Starting Level Index: " + levelIndex);
         startGame();
     }
 
@@ -134,5 +139,26 @@ public class NimonsCooked extends Application {
     public void exitGame() {
         primaryStage.close();;
         System.exit(0);
+    }
+
+    public void retryGame() {
+        startGame(currentLevelIndex);
+    }
+
+    public void showStageSelect() {
+        stopGameLoop();
+        StageSelectMenu selectMenu = new StageSelectMenu(this);
+        setRoot(selectMenu);
+    }
+
+    public void finishGame(int score, int passed, int failed, boolean isWin) {
+        stopGameLoop();
+        if (isWin) {
+            LevelManager.getInstance().completeLevel(currentLevelIndex);
+        }
+
+        int targetScore = 100;
+        ResultMenu resultScreen = new ResultMenu(this, score, targetScore, passed, failed, isWin);
+        setRoot(resultScreen);
     }
 }
