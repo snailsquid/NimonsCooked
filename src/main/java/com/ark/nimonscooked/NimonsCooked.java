@@ -10,6 +10,7 @@ import com.ark.nimonscooked.UI.Menu.MainMenu;
 import com.ark.nimonscooked.UI.Menu.StageSelectMenu;
 import com.ark.nimonscooked.UI.Menu.ResultMenu;
 import com.ark.nimonscooked.Game.Level.LevelManager;
+import com.ark.nimonscooked.UI.Menu.PauseMenu;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -38,6 +39,9 @@ public class NimonsCooked extends Application {
     private AnimationTimer timer;
 
     private int currentLevelIndex = 0;
+
+    private boolean isPaused = false;
+    private PauseMenu pauseMenu;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -85,10 +89,10 @@ public class NimonsCooked extends Application {
 
         Canvas canvas = renderManager.getCanvas();
 
-        inputManager = new InputManager();
+        inputManager = new InputManager(this);
         inputManager.setupControls(scene);
 
-        setRoot(new StackPane(canvas));
+        setRoot(new StackPane(renderManager.getCanvas()));
 
         startGameLoop();
     }
@@ -160,5 +164,37 @@ public class NimonsCooked extends Application {
         int targetScore = 100;
         ResultMenu resultScreen = new ResultMenu(this, score, targetScore, passed, failed, isWin);
         setRoot(resultScreen);
+    }
+
+    public void togglePause() {
+        if (isPaused) {
+            resumeGame();
+        } else {
+            pauseGame();
+        }
+    }
+
+    public void pauseGame() {
+        if (!isPaused) {
+            isPaused = true;
+            stopGameLoop();
+
+            pauseMenu = new PauseMenu(this);
+            root.getChildren().add(pauseMenu);
+        }
+    }
+
+    public boolean isGamePaused() {
+        return isPaused;
+    }
+
+    public void resumeGame() {
+        if (isPaused) {
+            isPaused = false;
+            root.getChildren().remove(pauseMenu);
+            pauseMenu = null;
+
+            timer.start();
+        }
     }
 }
