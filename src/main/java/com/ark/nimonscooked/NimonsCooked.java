@@ -1,13 +1,14 @@
 package com.ark.nimonscooked;
 
 import Input.InputManager;
+
 import com.ark.nimonscooked.Game.Round.Round;
 import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.Renderer.RenderManager;
 import com.ark.nimonscooked.UI.Menu.HowToPlayMenu;
 import com.ark.nimonscooked.UI.Menu.MainMenu;
 import com.ark.nimonscooked.UI.Menu.StageSelectMenu;
-import com.ark.nimonscooked.Game.Level.LevelManager;
+
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -65,7 +66,7 @@ public class NimonsCooked extends Application {
 
     public void startGame(int levelIndex) {
         System.out.println("Memulai Game Level Index: " + levelIndex);
-        startGameLoop();
+        startGame();
     }
 
     public void startGame() {
