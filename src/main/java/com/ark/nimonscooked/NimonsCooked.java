@@ -4,11 +4,14 @@ import Input.InputManager;
 import com.ark.nimonscooked.Game.Round.Round;
 import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.Renderer.RenderManager;
+import com.ark.nimonscooked.UI.Menu.HowToPlayMenu;
+import com.ark.nimonscooked.UI.Menu.MainMenu;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
@@ -22,9 +25,45 @@ public class NimonsCooked extends Application {
     private RoundManager roundManager;
     private InputManager inputManager;
     private static double WIDTH = 640, HEIGHT = 480;
+
+    private static Stage primaryStage;
+    private static Scene scene;
+    private static StackPane root;
+
+    private AnimationTimer timer;
+
     @Override
     public void start(Stage stage) throws IOException {
-        StackPane root = new StackPane();
+        primaryStage = stage;
+        root = new StackPane();
+        scene = new Scene(root, WIDTH, HEIGHT);
+
+        stage.setTitle("Nimons!");
+        stage.setScene(scene);
+        stage.show();
+
+        showMainMenu();
+    }
+
+    public void showMainMenu() {
+        stopGameLoop();
+        MainMenu mainMenu = new MainMenu (this);
+        setRoot(mainMenu);
+    }
+
+    public void showHowToPlay() {
+        HowToPlayMenu helpMenu = new HowToPlayMenu(this);
+        setRoot(helpMenu);
+    }
+
+    public void goToStageSelect() {
+        System.out.println("Masuk ke Stage Select...");
+        startGame();
+    }
+
+    public void startGame() {
+        root.getChildren().clear();
+
         renderManager = new RenderManager(WIDTH, HEIGHT);
         roundManager = new RoundManager();
 
@@ -33,24 +72,18 @@ public class NimonsCooked extends Application {
 
         Canvas canvas = renderManager.getCanvas();
 
-
-        root.getChildren().add(canvas);
-        canvas.widthProperty().bind(root.widthProperty());
-        canvas.heightProperty().bind(root.heightProperty());
-        Scene scene = new Scene(root, WIDTH, HEIGHT);
-
-        stage.setTitle("Nimons!");
-        stage.setScene(scene);
-        stage.show();
-
         inputManager = new InputManager();
         inputManager.setupControls(scene);
+
+        setRoot(new StackPane(canvas));
 
         startGameLoop();
     }
 
     private void startGameLoop(){
-        AnimationTimer timer = new AnimationTimer() {
+        if(timer != null) timer.stop();
+
+        timer = new AnimationTimer() {
             private long lastUpdate = 0;
             @Override
             public void handle(long now) {
@@ -68,6 +101,17 @@ public class NimonsCooked extends Application {
         timer.start();
     }
 
+    private void stopGameLoop() {
+        if(timer != null) {
+            timer.stop();
+        }
+    }
+
+    private void setRoot(Pane pane) {
+        root.getChildren().clear();
+        root.getChildren().add(pane);
+    }
+
     private void update(double dt){
     }
 
@@ -77,5 +121,10 @@ public class NimonsCooked extends Application {
 
     public static RenderManager getRenderManager(){
         return renderManager;
+    }
+
+    public void exitGame() {
+        primaryStage.close();;
+        System.exit(0);
     }
 }
