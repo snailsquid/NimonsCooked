@@ -29,9 +29,9 @@ public class LevelManager {
     private LevelManager() {
         levels = new ArrayList<>();
 
-        levels.add(new LevelData(1, "Stage 1: Practice", "Sushi Map (Target: 100)", 100, true));
-        levels.add(new LevelData(2, "Stage 2: Rush Hour", "Sushi Map (Target: 300)", 300, false));
-        levels.add(new LevelData(3, "Stage 3: Master Chef", "Sushi Map (Target: 500)", 500, false));
+        levels.add(new LevelData(1, "Sushi Map", "Sushi Map (Target: 100)", 100, true));
+        levels.add(new LevelData(2, "...", "...", 0, false)); // kalo mau tambah level lagi
+
     }
 
     public static LevelManager getInstance() {
