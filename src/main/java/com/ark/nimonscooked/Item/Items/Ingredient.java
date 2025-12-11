@@ -60,4 +60,8 @@ public class Ingredient extends Item {
                 ", cookPercentage=" + cookPercentage +
                 '}';
     }
+
+    public String getUIString(){
+        return getName()+"("+state+")";
+    }
 }

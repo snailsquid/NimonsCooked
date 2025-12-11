@@ -32,4 +32,12 @@ public class Recipe {
                 ", ingredients=" + ingredients +
                 '}';
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<Ingredient> getIngredients() {
+        return ingredients;
+    }
 }

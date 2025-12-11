@@ -2,6 +2,7 @@ package com.ark.nimonscooked.Game.Order;
 
 import com.ark.nimonscooked.Game.Round.Round;
 import com.ark.nimonscooked.NimonsCooked;
+import com.ark.nimonscooked.UI.OrderUI;
 import com.ark.nimonscooked.Updatable;
 
 public class Order implements Updatable {
@@ -9,6 +10,7 @@ public class Order implements Updatable {
     final int orderNumber, reward, penalty;
     final long time;
     final OrderManager manager;
+    final OrderUI orderUI;
 
     public Order(OrderManager manager, Recipe recipe, int orderNumber, int reward, int penalty, long time){
         this.manager = manager;
@@ -17,6 +19,8 @@ public class Order implements Updatable {
         this.reward = reward;
         this.penalty = penalty;
         this.time = time;
+        orderUI = new OrderUI(this);
+        manager.round.addUIElement(orderUI);
     }
     public Recipe getRecipe(){
         return recipe;
@@ -44,14 +48,19 @@ public class Order implements Updatable {
     public void update(double dt) {
         currentTimer += dt;
         if(currentTimer >= time){
-            manager.removeOrder(this);
-            manager.round.getScoreManager().addScore(-penalty);
+            fail();
         }
     }
 
+    public void fail(){
+        manager.removeOrder(this);
+        manager.round.getScoreManager().addScore(-penalty);
+        manager.round.removeUIElement(orderUI);
+    }
     public void success(){
         manager.removeOrder(this);
         manager.round.getScoreManager().addScore(reward);
+        manager.round.removeUIElement(orderUI);
         NimonsCooked.unregisterUpdate(this);
     }
 }
