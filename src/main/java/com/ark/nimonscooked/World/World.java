@@ -12,7 +12,7 @@ import java.util.List;
 public abstract class World {
     protected String name;
     protected List<List<Tile>> layout = new ArrayList<>();
-    protected List<Recipe> allowedRecipes;
+    protected List<Recipe> allowedRecipes = new ArrayList<>();
     protected final int WIDTH, HEIGHT;
     protected static Camera activeCamera;
     protected final WorldManager worldManager;
@@ -58,7 +58,7 @@ public abstract class World {
         if(e != null){
             System.out.println("There's already "+e.getName()+" in this location, overriding");
         }
-        System.out.println("Spawned "+ entity + entity.getClass());
+        System.out.println("Spawned "+ entity );
         return true;
     };
     public abstract void load();

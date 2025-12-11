@@ -8,8 +8,10 @@ import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.ItemEntity;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 import com.ark.nimonscooked.Item.Items.Utensil.CookingDevice;
+import com.ark.nimonscooked.Item.Items.Utensil.Plate;
 import com.ark.nimonscooked.Item.PlayerInventory;
 import com.ark.nimonscooked.World.*;
+import com.ark.nimonscooked.World.Station.ServingCounter;
 import com.ark.nimonscooked.World.Station.Station;
 
 import java.util.HashSet;
@@ -86,17 +88,26 @@ public class Player extends MovableEntity {
                         inventory.setSlot(took);
                 }
             }
-            return;
+        }else if(entity instanceof ServingCounter servingCounter){
+            servingCounter.dropPickup(this);
         }
-        ItemEntity itemEntity = (ItemEntity) front.getEntity(ItemEntity.class);
-        if(itemEntity != null && itemEntity.getItem() instanceof CookingDevice cookingDevice){
-            if(item == null){
-                inventory.getSlot().place(cookingDevice.takeIngredient());
-            }else{
-                Ingredient ingredient = cookingDevice.getIngredient();
-                if(cookingDevice.addItem(item)){
+        Entity frontItemEntity = front.getEntity(ItemEntity.class);
+        if(frontItemEntity instanceof ItemEntity itemEntity){
+            System.out.println(itemEntity);
+            if(itemEntity.getItem() instanceof CookingDevice cookingDevice){
+                if(item == null){
+                    inventory.getSlot().place(cookingDevice.takeIngredient());
+                }else{
+                    Ingredient ingredient = cookingDevice.getIngredient();
+                    if(cookingDevice.addItem(item)){
+                        inventory.getSlot().takeItem();
+                        inventory.getSlot().place(ingredient);
+                    }
+                }
+            }else if(itemEntity.getItem() instanceof Plate plate){
+                if(item!=null){
+                    plate.addItem(item);
                     inventory.getSlot().takeItem();
-                    inventory.getSlot().place(ingredient);
                 }
             }
         }

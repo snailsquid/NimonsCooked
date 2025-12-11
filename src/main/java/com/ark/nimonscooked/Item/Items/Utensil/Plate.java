@@ -15,4 +15,12 @@ public class Plate extends KitchenUtensil {
     public void setCleanState(boolean value){
         cleanState = value;
     }
+
+    @Override
+    public String toString() {
+        return "Plate{" +
+                "cleanState=" + cleanState +
+                ", dish=" + getCurrentDish() +
+                '}';
+    }
 }

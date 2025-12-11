@@ -22,7 +22,7 @@ public class Round {
         System.out.println(this);
         worldManager = new WorldManager(this);
         playerManager = new PlayerManager();
-        orderManager = new OrderManager();
+        orderManager = new OrderManager(this);
         scoreManager = new ScoreManager();
         elements = new ArrayList<>();
 
@@ -42,4 +42,9 @@ public class Round {
     }
     public WorldManager getWorldManager(){return worldManager;}
     public PlayerManager getPlayerManager() {return playerManager;}
+    public ScoreManager getScoreManager(){return scoreManager;}
+
+    public OrderManager getOrderManager() {
+        return orderManager;
+    }
 }

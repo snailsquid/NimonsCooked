@@ -1,6 +1,8 @@
 package com.ark.nimonscooked.World.Maps;
 
 import com.ark.nimonscooked.Game.Order.Recipe;
+import com.ark.nimonscooked.Item.Items.Ingredient;
+import com.ark.nimonscooked.Item.Items.IngredientState;
 import com.ark.nimonscooked.Item.Items.Utensil.*;
 import com.ark.nimonscooked.World.Environment.Wall;
 import com.ark.nimonscooked.World.Position;
@@ -13,10 +15,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.List;
+import java.util.*;
 
 public class SushiMap extends World implements Map {
     public static final int MAP_WIDTH = 14;
@@ -34,6 +33,32 @@ public class SushiMap extends World implements Map {
         stationsByType = new EnumMap<>(WorkstationType.class);
         super(worldManager, width, height);
         name = "SushiMap";
+
+        addRecipes();
+    }
+
+    private void addRecipes(){
+        allowedRecipes.add(new Recipe("Kappa Maki", new ArrayList<>(Arrays.asList(
+                new Ingredient("nori", IngredientState.RAW),
+                new Ingredient("rice", IngredientState.COOKED),
+                new Ingredient("cucumber", IngredientState.CHOPPED)
+        ))));
+        allowedRecipes.add(new Recipe("Sakana Maki", new ArrayList<>(Arrays.asList(
+                new Ingredient("nori", IngredientState.RAW),
+                new Ingredient("rice", IngredientState.COOKED),
+                new Ingredient("fish", IngredientState.RAW)
+        ))));
+        allowedRecipes.add(new Recipe("Ebi Maki", new ArrayList<>(Arrays.asList(
+                new Ingredient("nori", IngredientState.RAW),
+                new Ingredient("rice", IngredientState.COOKED),
+                new Ingredient("shrimp", IngredientState.COOKED)
+        ))));
+        allowedRecipes.add(new Recipe("Fish Cucumber Roll", new ArrayList<>(Arrays.asList(
+                new Ingredient("nori", IngredientState.RAW),
+                new Ingredient("rice", IngredientState.COOKED),
+                new Ingredient("fish", IngredientState.RAW),
+                new Ingredient("cucumber", IngredientState.CHOPPED)
+        ))));
     }
 
     @Override

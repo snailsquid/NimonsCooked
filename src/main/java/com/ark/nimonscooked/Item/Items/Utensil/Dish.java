@@ -3,17 +3,14 @@ package com.ark.nimonscooked.Item.Items.Utensil;
 import com.ark.nimonscooked.Item.Inventory;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.Stack;
+import java.util.*;
 
 public class Dish {
     final int capacity;
     public Dish(int capacity){
         this.capacity = capacity;
     }
-    private Set<Ingredient> contents = new HashSet<>();
+    private List<Ingredient> contents = new ArrayList<>();
     public boolean canAddType(Ingredient ingredient){
         return contents.contains(ingredient);
     }
@@ -23,8 +20,8 @@ public class Dish {
         }
         return false;
     }
-    public Set<Ingredient> getContents(){
-        return Collections.unmodifiableSet(contents);
+    public List<Ingredient> getContents(){
+        return Collections.unmodifiableList(contents);
     }
     public void clear(){
         contents.clear();
@@ -36,5 +33,9 @@ public class Dish {
                 "capacity=" + capacity +
                 ", contents=" + contents +
                 '}';
+    }
+
+    public boolean isEmpty(){
+        return contents.isEmpty();
     }
 }
