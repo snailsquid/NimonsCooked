@@ -6,6 +6,8 @@ import com.ark.nimonscooked.Interactable.InteractableEntity;
 import com.ark.nimonscooked.Item.Inventory;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.ItemEntity;
+import com.ark.nimonscooked.Item.Items.Ingredient;
+import com.ark.nimonscooked.Item.Items.Utensil.CookingDevice;
 import com.ark.nimonscooked.Item.PlayerInventory;
 import com.ark.nimonscooked.World.*;
 import com.ark.nimonscooked.World.Station.Station;
@@ -38,8 +40,17 @@ public class Player extends MovableEntity {
         Entity e = front.getEntity(InteractableEntity.class);
         System.out.println(e);
         if(e instanceof ItemEntity){
-            pickup();
-            drop(item);
+            if(((ItemEntity) e).getItem() instanceof CookingDevice cookingDevice){
+                if(item == null){
+                    pickup();
+                }else {
+                    pickup();
+                    drop(item);
+                }
+            }else{
+                pickup();
+                drop(item);
+            }
         }else if(e instanceof BlockEntity be){
             if(inventory.hasItem()){
                 if(be.canDrop(item)){
@@ -64,10 +75,30 @@ public class Player extends MovableEntity {
         Tile front = getFrontTile();
         if(front == null) return;
         Entity entity = front.getEntity(BlockEntity.class);
-        if(!(entity instanceof Station station)) return;
         Item item = inventory.getSlot().peek();
-        if(station.canWork(item)){
-            station.work(item);
+        if((entity instanceof Station station)) {
+            if(station.work(item)){
+                inventory.getSlot().takeItem();
+            }else{
+                if(item == null){
+                    Item took = station.take();
+                    if(took != null)
+                        inventory.setSlot(took);
+                }
+            }
+            return;
+        }
+        ItemEntity itemEntity = (ItemEntity) front.getEntity(ItemEntity.class);
+        if(itemEntity != null && itemEntity.getItem() instanceof CookingDevice cookingDevice){
+            if(item == null){
+                inventory.getSlot().place(cookingDevice.takeIngredient());
+            }else{
+                Ingredient ingredient = cookingDevice.getIngredient();
+                if(cookingDevice.addItem(item)){
+                    inventory.getSlot().takeItem();
+                    inventory.getSlot().place(ingredient);
+                }
+            }
         }
     }
 

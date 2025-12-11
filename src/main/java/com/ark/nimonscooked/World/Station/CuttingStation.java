@@ -11,10 +11,10 @@ public class CuttingStation extends StationEntity implements Station {
     }
 
     @Override
-    public Item work(Item item) {
+    public boolean work(Item item) {
         // TODO: Implement cutting logic
         System.out.println("Cutting item: " + item);
-        return item;
+        return false;
     }
 
     @Override

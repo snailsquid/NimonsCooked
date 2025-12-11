@@ -58,7 +58,7 @@ public abstract class World {
         if(e != null){
             System.out.println("There's already "+e.getName()+" in this location, overriding");
         }
-        System.out.println("Spawned "+ entity.getName() + " at "+ entity.getPosition());
+        System.out.println("Spawned "+ entity + entity.getClass());
         return true;
     };
     public abstract void load();

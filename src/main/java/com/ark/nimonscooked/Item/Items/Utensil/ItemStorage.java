@@ -8,13 +8,14 @@ public abstract class ItemStorage extends Item {
         currentDish = new Dish(capacity);
     }
     private Dish currentDish;
-    public void addItem(Item item){
+    public boolean addItem(Item item){
         if(item instanceof Ingredient ingredient){
-            addItem(ingredient);
+            return addItem(ingredient);
         }
+        return false;
     }
-    public void addItem(Ingredient ingredient){
-        currentDish.add(ingredient);
+    protected boolean addItem(Ingredient ingredient){
+        return currentDish.add(ingredient);
     }
 
     public Dish getCurrentDish() {

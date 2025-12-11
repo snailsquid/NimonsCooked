@@ -41,14 +41,23 @@ public class Ingredient extends Item {
         return cookPercentage;
     }
     public void setCookPercentage(float cookPercentage){
-        System.out.println("Cooking "+getName()+" ("+cookPercentage*100+").");
         this.cookPercentage = cookPercentage;
     }
+
 
     public IngredientState getState() {
         return state;
     }
     public void setState(IngredientState state){
+        System.out.println(state);
         this.state = state;
+    }
+
+    @Override
+    public String toString() {
+        return getName()+"{" +
+                "state=" + state +
+                ", cookPercentage=" + cookPercentage +
+                '}';
     }
 }

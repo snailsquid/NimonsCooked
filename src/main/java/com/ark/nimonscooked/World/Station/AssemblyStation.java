@@ -9,10 +9,10 @@ public class AssemblyStation extends StationEntity implements Station {
     }
 
     @Override
-    public Item work(Item item) {
+    public boolean work(Item item) {
         // TODO: Implement assembly logic
         System.out.println("Assembling item: " + item);
-        return item;
+        return false;
     }
 
     @Override

@@ -1,8 +1,7 @@
 package com.ark.nimonscooked.Item.Items.Utensil;
 
+import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Items.Ingredient;
-import com.ark.nimonscooked.NimonsCooked;
-import com.ark.nimonscooked.Updatable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,5 +18,25 @@ public abstract class CookingDevice extends KitchenUtensil {
         if(ingredients.isEmpty()) return null;
         return new ArrayList<Ingredient>(getCurrentDish().getContents()).getFirst();
     }
+    public Ingredient takeIngredient(){
+        Ingredient ingredient = getIngredient();
+        System.out.println(ingredient+" ingredient take");
+        getCurrentDish().clear();
+        return ingredient;
+    }
+    public abstract boolean canInputItem(Item ingredient);
     public boolean isPortable(){return portable;};
+    @Override
+    protected boolean addItem(Ingredient ingredient) {
+        if(!canInputItem(ingredient))return false;
+        return super.addItem(ingredient);
+    }
+
+    @Override
+    public String toString() {
+        return getName()+"{" +
+                "portable=" + portable +
+                ", dish="+ getCurrentDish()+
+                '}';
+    }
 }

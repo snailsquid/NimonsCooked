@@ -39,12 +39,20 @@ public class CookingStation extends StationEntity implements Station, Updatable 
     @Override
     public void dropPickup(Player player) {
         Item item = player.getInventory().getSlot().peek();
-        if(!canDrop(item)) return;
+        if(item == null){
+            Ingredient ingredient = placedDevice.takeIngredient();
+            player.getInventory().getSlot().place(ingredient);
+            burnTimer.pause();
+            cookTimer.pause();
+        }else{
+            if(!canDrop(item)) return;
 
-        Ingredient ingredient = (Ingredient) item;
-        placedDevice.addItem(ingredient);
-        player.getInventory().getSlot().takeItem();
-        startCooking();
+            Ingredient ingredient = (Ingredient) item;
+            if(placedDevice != null && placedDevice.addItem(ingredient)){
+                player.getInventory().getSlot().takeItem();
+                startCooking();
+            }
+        }
     }
 
     @Override
@@ -53,15 +61,15 @@ public class CookingStation extends StationEntity implements Station, Updatable 
     }
 
     @Override
-    public Item work(Item item) {
+    public boolean work(Item item) {
         if(!canWork(item)){
             System.out.println("Cant work with "+item);
-            return null;
+            return false;
         }
 
         placedDevice = (CookingDevice) item;
         startCooking();
-        return item;
+        return true;
     }
 
 
@@ -74,13 +82,18 @@ public class CookingStation extends StationEntity implements Station, Updatable 
 
     @Override
     public Item take() {
-        // TODO: Implement take from inventory
-        return null;
+        Item device = placedDevice;
+        placedDevice = null;
+        return device;
     }
 
     @Override
     public String toString() {
-        return name+" ("+placedDevice.getName()+")"+getPosition();
+        return "CookingStation{" +
+                "placedDevice=" + placedDevice +
+                ", cookTimer=" + cookTimer +
+                ", burnTimer=" + burnTimer +
+                '}';
     }
 
     @Override
@@ -89,12 +102,13 @@ public class CookingStation extends StationEntity implements Station, Updatable 
 
         Ingredient ingredient = placedDevice.getIngredient();
         IngredientState ingredientState = ingredient.getState();
-        if(burnTimer.isTimeUp() && ingredientState != IngredientState.BURNED){
+        if(ingredientState == IngredientState.BURNED) return;
+        if(burnTimer.isTimeUp() ){
             ingredient.setState(IngredientState.BURNED);
-        }else if(cookTimer.isTimeUp() && ingredientState != IngredientState.COOKED && ingredientState != IngredientState.BURNED){
+        }else if(cookTimer.isTimeUp() && ingredientState != IngredientState.COOKED ){
             ingredient.setState(IngredientState.COOKED);
         }
 
-        placedDevice.getIngredient().setCookPercentage( (float) burnTimer.getElapsedTime() /COOKED_TIME*1000);
+        placedDevice.getIngredient().setCookPercentage((float) burnTimer.getElapsedTime() /(COOKED_TIME*1000));
     }
 }

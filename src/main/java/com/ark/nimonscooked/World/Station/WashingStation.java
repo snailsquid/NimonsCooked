@@ -10,10 +10,10 @@ public class WashingStation extends StationEntity implements Station {
     }
 
     @Override
-    public Item work(Item item) {
+    public boolean work(Item item) {
         // TODO: Implement washing logic
         System.out.println("Washing item: " + item);
-        return item;
+        return false;
     }
 
     @Override

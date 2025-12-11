@@ -18,4 +18,10 @@ public class ItemEntity extends InteractableEntity {
         return item;
     }
 
+    @Override
+    public String toString() {
+        return "ItemEntity{" +
+                "item=" + item +
+                '}';
+    }
 }

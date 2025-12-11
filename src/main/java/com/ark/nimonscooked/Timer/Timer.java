@@ -23,8 +23,8 @@ public class Timer {
         initialDelay = durationMilis;
         this.remainingDelay = durationMilis;
     }
-    public Timer(long durationMilis, String reason) {
-        this(durationMilis);
+    public Timer(long durationSeconds, String reason) {
+        this(durationSeconds);
         this.reason = reason;
     }
 
@@ -76,7 +76,6 @@ public class Timer {
     }
 
     public long getElapsedTime() {
-        System.out.println(System.currentTimeMillis()-startTime+"ms");
-        return System.currentTimeMillis()-startTime;
+        return Math.min(System.currentTimeMillis()-startTime, initialDelay);
     }
 }

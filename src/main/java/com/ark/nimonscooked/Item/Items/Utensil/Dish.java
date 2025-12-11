@@ -26,4 +26,15 @@ public class Dish {
     public Set<Ingredient> getContents(){
         return Collections.unmodifiableSet(contents);
     }
+    public void clear(){
+        contents.clear();
+    }
+
+    @Override
+    public String toString() {
+        return "Dish{" +
+                "capacity=" + capacity +
+                ", contents=" + contents +
+                '}';
+    }
 }
