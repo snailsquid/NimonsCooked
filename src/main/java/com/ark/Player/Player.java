@@ -60,6 +60,9 @@ public class Player extends MovableEntity {
                 if(item instanceof Plate plate && plate.addItem(ingredient)){
                     Tile t = getFrontTile();
                     t.pickupEntity(InteractableEntity.class);
+                }else{
+                    pickup();
+                    drop(item);
                 }
             }
             else {

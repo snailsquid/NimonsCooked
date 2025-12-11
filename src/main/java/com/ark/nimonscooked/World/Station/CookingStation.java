@@ -7,6 +7,7 @@ import com.ark.nimonscooked.Item.Items.IngredientState;
 import com.ark.nimonscooked.Item.Items.Utensil.BoilingPot;
 import com.ark.nimonscooked.Item.Items.Utensil.CookingDevice;
 import com.ark.nimonscooked.Item.Items.Utensil.FryingPan;
+import com.ark.nimonscooked.Item.Items.Utensil.Plate;
 import com.ark.nimonscooked.NimonsCooked;
 import com.ark.nimonscooked.Timer.Timer;
 import com.ark.nimonscooked.Updatable;
@@ -33,7 +34,7 @@ public class CookingStation extends StationEntity implements Station, Updatable 
 
     @Override
     public boolean canDrop(Item item) {
-        return item instanceof Ingredient ingredient && placedDevice != null && placedDevice.getIngredient() == null;
+        return (item instanceof Ingredient ingredient && placedDevice != null && placedDevice.getIngredient() == null) || (item instanceof Plate);
     }
 
     @Override
@@ -42,6 +43,10 @@ public class CookingStation extends StationEntity implements Station, Updatable 
         if(item == null){
             Ingredient ingredient = placedDevice.takeIngredient();
             player.getInventory().getSlot().place(ingredient);
+            burnTimer.pause();
+            cookTimer.pause();
+        }else if(item instanceof Plate plate){
+            plate.addItem(placedDevice.takeIngredient());
             burnTimer.pause();
             cookTimer.pause();
         }else{
