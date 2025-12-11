@@ -41,15 +41,28 @@ public class Player extends MovableEntity {
         if(front == null) return;
         Entity e = front.getEntity(InteractableEntity.class);
         System.out.println(e);
-        if(e instanceof ItemEntity){
-            if(((ItemEntity) e).getItem() instanceof CookingDevice cookingDevice){
+        if(e instanceof ItemEntity itemEntity){
+            if(itemEntity.getItem() instanceof CookingDevice cookingDevice){
                 if(item == null){
                     pickup();
                 }else {
                     pickup();
                     drop(item);
                 }
-            }else{
+            }else if(itemEntity.getItem() instanceof Plate plate){
+                if(item == null){
+                    pickup();
+                }else if(plate.addItem(item)){
+                    getInventory().getSlot().takeItem();
+                }
+            }
+            else if(itemEntity.getItem() instanceof Ingredient ingredient){
+                if(item instanceof Plate plate && plate.addItem(ingredient)){
+                    Tile t = getFrontTile();
+                    t.pickupEntity(InteractableEntity.class);
+                }
+            }
+            else {
                 pickup();
                 drop(item);
             }
