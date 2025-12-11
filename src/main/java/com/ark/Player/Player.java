@@ -76,7 +76,7 @@ public class Player extends MovableEntity {
     public void use(){
         Tile front = getFrontTile();
         if(front == null) return;
-        Entity entity = front.getEntity(BlockEntity.class);
+        Entity entity = front.getEntity(InteractableEntity.class);
         Item item = inventory.getSlot().peek();
         if((entity instanceof Station station)) {
             if(station.work(item)){
@@ -91,8 +91,7 @@ public class Player extends MovableEntity {
         }else if(entity instanceof ServingCounter servingCounter){
             servingCounter.dropPickup(this);
         }
-        Entity frontItemEntity = front.getEntity(ItemEntity.class);
-        if(frontItemEntity instanceof ItemEntity itemEntity){
+        else if(entity instanceof ItemEntity itemEntity){
             System.out.println(itemEntity);
             if(itemEntity.getItem() instanceof CookingDevice cookingDevice){
                 if(item == null){
@@ -105,8 +104,7 @@ public class Player extends MovableEntity {
                     }
                 }
             }else if(itemEntity.getItem() instanceof Plate plate){
-                if(item!=null){
-                    plate.addItem(item);
+                if(item!=null && plate.addItem(item)){
                     inventory.getSlot().takeItem();
                 }
             }

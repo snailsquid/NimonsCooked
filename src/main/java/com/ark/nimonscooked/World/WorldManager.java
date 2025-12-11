@@ -20,7 +20,7 @@ public class WorldManager implements Manager {
         currentWorld = world;
         getRound().getPlayerManager().spawnPlayers();
     }
-    public static World getCurrentWorld(){
+    public World getCurrentWorld(){
         return currentWorld;
     }
     public Round getRound(){return round;}

@@ -196,6 +196,7 @@ public class SushiMap extends World implements Map {
                 int initialPlates = 5;
                 if(!argument.isBlank()) initialPlates = Integer.parseInt(argument);
                 entity = registerStation(new PlateStorage(pos, initialPlates));
+                setPlateStorage((PlateStorage) entity);
                 break;
             case 'T':
                 entity = registerStation(new TrashStation(pos));

@@ -19,6 +19,7 @@ public class PlateStorage extends StationEntity implements Storage<Plate> {
     @Override
     public void store(Plate item) {
         if(item instanceof Plate plate){
+            System.out.println("Plate stored");
             plates.push(plate);
         }
     }

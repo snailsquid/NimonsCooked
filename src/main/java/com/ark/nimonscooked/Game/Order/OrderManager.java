@@ -2,6 +2,7 @@ package com.ark.nimonscooked.Game.Order;
 
 import com.ark.nimonscooked.Game.Manager;
 import com.ark.nimonscooked.Game.Round.Round;
+import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 import com.ark.nimonscooked.Item.Items.Utensil.Dish;
 import com.ark.nimonscooked.NimonsCooked;
@@ -25,7 +26,7 @@ public class OrderManager implements Updatable, Manager, Startable {
     }
 
     private Recipe getRandomRecipe(){
-        if(WorldManager.getCurrentWorld() instanceof Map map){
+        if(RoundManager.getActiveRound().getWorldManager().getCurrentWorld() instanceof Map map){
             List<Recipe> recipes = Arrays.stream(map.getAllowedRecipes()).toList();
             return recipes.get(new Random().nextInt(recipes.size()));
         }else{
@@ -41,7 +42,7 @@ public class OrderManager implements Updatable, Manager, Startable {
     final int DEFAULT_TIME = 60;
     @Override
     public void update(double dt) {
-        if(WorldManager.getCurrentWorld()!=null);
+        if(RoundManager.getActiveRound().getWorldManager().getCurrentWorld()!=null);
         deltaTime += dt;
         if(deltaTime > DELAY && activeOrders.size() < MAX_ORDER){
             deltaTime = 0;

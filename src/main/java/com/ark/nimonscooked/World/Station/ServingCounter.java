@@ -13,12 +13,19 @@ public class ServingCounter extends StationEntity implements Counter {
     }
 
     @Override
+    public boolean canDrop(Item item) {
+        return item instanceof Plate plate && !plate.getCurrentDish().isEmpty();
+    }
+
+    @Override
     public void dropPickup(Player player) {
-        Item item = player.getInventory().getSlot().takeItem();
+        Item item = player.getInventory().getSlot().peek();
+        if(!canDrop(item)) return;
         serve(item);
         Plate plate = new Plate();
         plate.setCleanState(false);
-        player.getInventory().setSlot(plate);
+        player.getInventory().getSlot().takeItem();
+        RoundManager.getActiveRound().getWorldManager().getCurrentWorld().getPlateStorage().store(plate);
     }
 
     @Override
