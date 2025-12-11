@@ -2,6 +2,7 @@ package com.ark.nimonscooked.Renderer;
 
 import com.ark.nimonscooked.Game.Round.Round;
 import com.ark.nimonscooked.Game.Round.RoundManager;
+import com.ark.nimonscooked.UI.OrderUI;
 import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.World.Camera;
 import com.ark.nimonscooked.World.Entity;
@@ -30,6 +31,8 @@ public class RenderManager {
         gameRenderer.renderGame(Camera.getActiveCamera());
     }
     public void renderUI(Round round){
+        OrderUI.resetPosition();
+
         List<UIElement> uis = round.getUIElements();
         for(UIElement ui: uis){
             uiRenderer.render(ui);
@@ -48,4 +51,7 @@ public class RenderManager {
         gameRenderer.addEntity(entity);
     }
 
+    public UIRenderer getUiRenderer() {
+        return uiRenderer;
+    }
 }

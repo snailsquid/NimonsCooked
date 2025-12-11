@@ -16,7 +16,7 @@ public class MiscDisplay extends EntityDisplay {
         double size = GameRenderer.getTileSize();
         Position p = entity.getPosition();
         gc.setGlobalAlpha(1.0);
-        gc.setFill(Color.WHITE); // Default white for now
+        gc.setFill(Color.DIMGRAY); // Default white for now
         gc.fillRect(p.x * size, p.y * size, size, size);
     }
 }

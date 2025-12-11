@@ -2,8 +2,8 @@ package com.ark.nimonscooked.World.Station;
 
 import com.ark.nimonscooked.Item.Item;
 
-public interface Storage {
-    void store(Item item);
+public interface Storage<T extends Item> {
+    void store(T item);
 
-    Item take();
+    T take();
 }

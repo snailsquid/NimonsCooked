@@ -1,5 +1,7 @@
 package com.ark.Player;
 
+import com.ark.nimonscooked.Game.Manager;
+import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.World.Direction;
 import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.World;
@@ -8,7 +10,7 @@ import com.ark.nimonscooked.World.WorldManager;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayerManager {
+public class PlayerManager implements Manager {
     static private int activePlayerId;
     private static List<Player> players = new ArrayList<>();
     private static PlayerManager instance;
@@ -20,7 +22,7 @@ public class PlayerManager {
     public static PlayerManager getInstance() {return instance;}
     public List<Player> getPlayers(){return players;}
     public void spawnPlayers(){
-        World world = WorldManager.getCurrentWorld();
+        World world = RoundManager.getActiveRound().getWorldManager().getCurrentWorld();
         for(Position p : world.getChefSpawnPoints()){
             Player player = new Player("p"+players.size(), p, Direction.Left);
             world.spawnEntity(Player.class, player);
@@ -37,5 +39,10 @@ public class PlayerManager {
         if(activePlayerId == players.size()-1){
             activePlayerId = 0;
         }else activePlayerId += 1;
+    }
+
+    @Override
+    public void reset() {
+
     }
 }

@@ -9,15 +9,20 @@ public class AssemblyStation extends StationEntity implements Station {
     }
 
     @Override
-    public Item work(Item item) {
+    public boolean work(Item item) {
         // TODO: Implement assembly logic
         System.out.println("Assembling item: " + item);
-        return item;
+        return false;
     }
 
     @Override
     public Item take() {
         // TODO: Implement take from inventory
         return null;
+    }
+
+    @Override
+    public boolean canWork(Item item) {
+        return true;
     }
 }
