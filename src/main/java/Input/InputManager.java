@@ -1,10 +1,7 @@
 package Input;
 
-import com.ark.Player.Actions.Action;
-import com.ark.Player.Actions.DropPickupAction;
-import com.ark.Player.Actions.SwitchPlayerAction;
+import com.ark.Player.Actions.*;
 import com.ark.nimonscooked.NimonsCooked;
-import com.ark.Player.Actions.UseAction;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 
@@ -22,9 +19,11 @@ public class InputManager {
         InputControl dropPickup = new InputControl(KeyCode.J, new DropPickupAction(), "drop_pickup");
         InputControl switchPlayer = new InputControl(KeyCode.I, new SwitchPlayerAction(), "switch_player");
         InputControl use = new InputControl(KeyCode.K, new UseAction(), "use");
+        InputControl throwControl = new InputControl(KeyCode.L, new ThrowAction(), "throw");
         registerControl(wasd);
         registerControl(dropPickup);
         registerControl(switchPlayer);
+        registerControl(throwControl);
 
         registerControl(new InputControl(KeyCode.P, new PauseAction(), "pause_game"));
         registerControl(use);

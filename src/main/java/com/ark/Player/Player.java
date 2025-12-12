@@ -1,6 +1,7 @@
 package com.ark.Player;
 
 import com.ark.Player.Actions.Action;
+import com.ark.nimonscooked.Game.Round.Round;
 import com.ark.nimonscooked.Interactable.BlockEntity;
 import com.ark.nimonscooked.Interactable.InteractableEntity;
 import com.ark.nimonscooked.Item.Inventory;
@@ -135,6 +136,16 @@ public class Player extends MovableEntity {
             t.pickupEntity(ItemEntity.class);
             inventory.setSlot(ie.getItem());
             System.out.println("picked up " + e.getName());
+        }
+    }
+
+    public void throwHeld(){
+        Position p = getFrontPosition();
+        p.add(direction.getMovementVector());
+        Tile t = world.getTile(p);
+        Entity entity = t.getEntity(InteractableEntity.class);
+        if(entity == null){
+            t.setEntity(ItemEntity.class,new ItemEntity(getInventory().getSlot().takeItem(), p));
         }
     }
 
