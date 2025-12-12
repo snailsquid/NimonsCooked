@@ -3,6 +3,7 @@ package com.ark.nimonscooked.World.Station;
 import com.ark.Player.Player;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Items.Ingredient;
+import com.ark.nimonscooked.Item.Items.Utensil.Plate;
 import com.ark.nimonscooked.World.Position;
 
 public class IngredientStorage extends StationEntity implements Storage<Ingredient> {
@@ -24,8 +25,18 @@ public class IngredientStorage extends StationEntity implements Storage<Ingredie
     }
 
     @Override
+    public boolean canDrop(Item item) {
+        return(item instanceof Plate || item == null);
+    }
+
+    @Override
     public void dropPickup(Player player) {
         Ingredient i = take();
-        player.getInventory().setSlot(i);
+        Item item = player.getInventory().getSlot().peek();
+        if(item == null){
+            player.getInventory().setSlot(i);
+        }else if(item instanceof Plate plate){
+            plate.addItem(i);
+        }
     }
 }
