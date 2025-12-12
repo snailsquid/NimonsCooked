@@ -27,7 +27,7 @@ public class OrderManager implements Updatable, Manager, Startable {
     }
 
     private Recipe getRandomRecipe(){
-        if(RoundManager.getActiveRound().getWorldManager().getCurrentWorld() instanceof Map map){
+        if(RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld() instanceof Map map){
             List<Recipe> recipes = Arrays.stream(map.getAllowedRecipes()).toList();
             return recipes.get(new Random().nextInt(recipes.size()));
         }else{
@@ -43,7 +43,7 @@ public class OrderManager implements Updatable, Manager, Startable {
     final int DEFAULT_TIME = 60;
     @Override
     public void update(double dt) {
-        if(RoundManager.getActiveRound().getWorldManager().getCurrentWorld()!=null);
+        if(RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld()!=null);
         deltaTime += dt;
         if(deltaTime > DELAY && activeOrders.size() < MAX_ORDER){
             deltaTime = 0;

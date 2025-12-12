@@ -44,7 +44,7 @@ public class RenderManager {
 
     public void render(){
         renderGame();
-        renderUI(RoundManager.getActiveRound());
+        renderUI(RoundManager.getInstance().getActiveRound());
     }
 
     public void addEntity(Entity entity){

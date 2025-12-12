@@ -47,7 +47,7 @@ public class UIRenderer extends Renderer<UIElement> {
     }
 
     private void renderHeldItem() {
-        Player activePlayer = PlayerManager.getActivePlayer();
+        Player activePlayer = PlayerManager.getInstance().getActivePlayer();
 
         if (activePlayer == null) return;
 

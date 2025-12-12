@@ -6,6 +6,8 @@ import com.ark.Player.PlayerManager;
 public class DashAction implements Action{
     @Override
     public void fire() {
-        PlayerManager.getActivePlayer().dash();
+        Player p = PlayerManager.getInstance().getActivePlayer();
+        if(p==null) return;
+        p.dash();
     }
 }

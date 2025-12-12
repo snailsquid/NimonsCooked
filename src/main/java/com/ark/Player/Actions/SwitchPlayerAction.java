@@ -6,6 +6,6 @@ public class SwitchPlayerAction implements Action {
 
     @Override
     public void fire() {
-        PlayerManager.switchPlayer();
+        PlayerManager.getInstance().switchPlayer();
     }
 }

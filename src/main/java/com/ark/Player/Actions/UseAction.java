@@ -1,10 +1,13 @@
 package com.ark.Player.Actions;
 
+import com.ark.Player.Player;
 import com.ark.Player.PlayerManager;
 
 public class UseAction implements Action {
     @Override
     public void fire() {
-        PlayerManager.getActivePlayer().use();
+        Player p = PlayerManager.getInstance().getActivePlayer();
+        if(p==null) return;
+        p.use();
     }
 }

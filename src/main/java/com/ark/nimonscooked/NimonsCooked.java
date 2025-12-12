@@ -105,7 +105,7 @@ public class NimonsCooked extends Application {
         startGame();
     }
 
-    final static float DEFAULT_TIME = 300;
+    final static float DEFAULT_TIME = 5;
     public void startGame() {
         stopGameLoop();
 
@@ -114,7 +114,7 @@ public class NimonsCooked extends Application {
         root.getChildren().clear();
 
         renderManager = new RenderManager(WIDTH, HEIGHT);
-        roundManager = new RoundManager();
+        roundManager = RoundManager.getInstance();
 
         Round round = new Round(DEFAULT_TIME);
         roundManager.beginRound(round);
@@ -209,14 +209,14 @@ public class NimonsCooked extends Application {
     }
 
     public void endGame(){
-        if(RoundManager.getActiveRound().getScoreManager().getCurrentScore()>=100){
+        if(RoundManager.getInstance().getActiveRound().getScoreManager().getCurrentScore()>=100){
             finishGame(true);
         }else finishGame(false);
     }
 
     public void finishGame(boolean isWin) {
-        int score = RoundManager.getActiveRound().getScoreManager().getCurrentScore();
-        OrderManager orderManager = RoundManager.getActiveRound().getOrderManager();
+        int score = RoundManager.getInstance().getActiveRound().getScoreManager().getCurrentScore();
+        OrderManager orderManager = RoundManager.getInstance().getActiveRound().getOrderManager();
         int failed = orderManager.getFailCount();
         int passed = orderManager.getSuccessCount();
         stopGameLoop();
@@ -224,6 +224,7 @@ public class NimonsCooked extends Application {
             LevelManager.getInstance().completeLevel(currentLevelIndex);
         }
 
+        cleanup();
         int targetScore = LevelManager.getInstance().getLevel(currentLevelIndex).targetScore;;
         ResultMenu resultScreen = new ResultMenu(this, score, targetScore, passed, failed, isWin);
         setRoot(resultScreen);

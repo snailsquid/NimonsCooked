@@ -38,7 +38,7 @@ public class EntityDisplayFactory implements DisplayFactory<EntityDisplay> {
             }
         }else if(r instanceof BlockEntity e){
             if(r instanceof Progressable p){
-                RoundManager.getActiveRound().addUIElement(new ProgressUI(p, e));
+                RoundManager.getInstance().getActiveRound().addUIElement(new ProgressUI(p, e));
             }
             ret = new BlockDisplay(e);
         }

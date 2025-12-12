@@ -11,21 +11,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlayerManager implements Manager {
-    static private int activePlayerId;
-    private static List<Player> players = new ArrayList<>();
+    int activePlayerId;
+    private List<Player> players = new ArrayList<>();
     private static PlayerManager instance;
 
-    public PlayerManager(){
-        instance = this;
+    private PlayerManager(){
         reset();
     }
 
-    public static PlayerManager getInstance() {return instance;}
+    public static PlayerManager getInstance() {
+        if(instance == null){
+            instance = new PlayerManager();
+        }
+        return instance;
+    }
     public List<Player> getPlayers(){return players;}
     public void spawnPlayers(){
         players.clear();
 
-        World world = RoundManager.getActiveRound().getWorldManager().getCurrentWorld();
+        World world = RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld();
         if (world == null) return;
 
         for(Position p : world.getChefSpawnPoints()){
@@ -37,17 +41,17 @@ public class PlayerManager implements Manager {
         activePlayerId = 0;
     }
 
-    static public Player getActivePlayer(){
+    public Player getActivePlayer(){
         if(players.isEmpty()) return null;
         if(activePlayerId >= players.size()) activePlayerId = 0;
         return players.get(activePlayerId);
     }
 
-    public static void setActivePlayer(int p){
+    public void setActivePlayer(int p){
         activePlayerId = p;
     }
 
-    public static void switchPlayer(){
+    public  void switchPlayer(){
         if(players.isEmpty()) return;
 
         if(activePlayerId == players.size()-1){

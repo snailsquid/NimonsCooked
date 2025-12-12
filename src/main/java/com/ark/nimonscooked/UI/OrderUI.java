@@ -53,7 +53,7 @@ public class OrderUI extends UIElement {
         incrementPosition(new Vector(0, height+p*4));
     }
     public static void resetPosition(){
-        lastPosition = new Position((int)GameRenderer.getTileSize()*RoundManager.getActiveRound().getWorldManager().getCurrentWorld().getWIDTH(),20);
+        lastPosition = new Position((int)GameRenderer.getTileSize()*RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld().getWIDTH(),20);
     }
     public static void incrementPosition(Vector increment){
         lastPosition.add(increment);
