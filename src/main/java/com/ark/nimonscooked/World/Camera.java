@@ -11,9 +11,8 @@ public class Camera extends Rectangle{
     public Camera(World world, int width, int height, Position position){
         super(width, height, position);
         this.WORLD = world;
-        if(activeCamera == null){
-            setActiveCamera();
-        }
+
+        setActiveCamera();
     }
 
     public void setActiveCamera(){
@@ -29,7 +28,7 @@ public class Camera extends Rectangle{
         Set<Entity> result = new HashSet<Entity>();
 
         for(Entity entity: elements){
-            if(this.isInBounds(entity.getPosition())){
+            if(this.isInBounds(entity.getPosition()) && entity.world != null && this.WORLD == entity.world){
                 result.add(entity);
             }
         }

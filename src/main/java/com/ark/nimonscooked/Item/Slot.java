@@ -18,4 +18,7 @@ public class Slot<T> {
     public T peek(){
         return item;
     }
+    public boolean isEmpty(){
+        return item == null;
+    }
 }

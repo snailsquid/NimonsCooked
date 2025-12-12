@@ -1,3 +1,4 @@
+
 package com.ark.nimonscooked.Renderer;
 
 import com.ark.nimonscooked.NimonsCooked;
@@ -18,12 +19,10 @@ public class GameRenderer extends Renderer<Entity> {
     private static final double TILE_SIZE = 50;
     private GraphicsContext gc;
     private RenderManager rm;
-    private static Color BACKGROUND_COLOR = Color.WHITE;
+    private static Color BACKGROUND_COLOR = Color.LIGHTGRAY;
     private EntityDisplayFactory factory ;
 
-    public GameRenderer(RenderManager rm){
-        this(rm, 200, 500, new Position(0,0));
-    }
+    public GameRenderer(RenderManager rm){this(rm, 800, 600, new Position(0,0));}
     public GameRenderer(RenderManager rm, double width, double height, Position position){
         super(width, height, position);
         this.rm = rm;
@@ -38,8 +37,6 @@ public class GameRenderer extends Renderer<Entity> {
         if(gc == null){
             throw new NullPointerException("Graphics Context is null, set it first before rendering");
         }
-        Position p = entity.getPosition();
-        clear();
         factory.create(entity).draw(gc);
     }
 
@@ -51,6 +48,7 @@ public class GameRenderer extends Renderer<Entity> {
 
     public List<Entity> entitiesToRender;
     public void renderGame(Camera camera){
+        clear();
         Set<Entity> entities = camera.intersectViewport(entitiesToRender);
         for(Entity entity: entities){
             render(entity);
