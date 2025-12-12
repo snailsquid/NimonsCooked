@@ -1,14 +1,24 @@
 package com.ark.nimonscooked;
 
 import Input.InputManager;
+
 import com.ark.nimonscooked.Game.Round.Round;
 import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.Renderer.RenderManager;
+import com.ark.nimonscooked.UI.Menu.HowToPlayMenu;
+import com.ark.nimonscooked.UI.Menu.MainMenu;
+import com.ark.nimonscooked.UI.Menu.StageSelectMenu;
+import com.ark.nimonscooked.UI.Menu.ResultMenu;
+import com.ark.nimonscooked.Game.Level.LevelManager;
+import com.ark.nimonscooked.UI.Menu.PauseMenu;
+import com.ark.Player.PlayerManager;
+
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
@@ -25,39 +35,97 @@ public class NimonsCooked extends Application {
     private static RenderManager renderManager;
     private static RoundManager roundManager;
     private InputManager inputManager;
-    private static double WIDTH = 640, HEIGHT = 480;
+    private static double WIDTH = 800, HEIGHT = 600;
     private static List<Updatable> updateList = new CopyOnWriteArrayList<>();
     private static List<Startable> startList = new ArrayList<>();
 
+
+    private static Stage primaryStage;
+    private static Scene scene;
+    private static StackPane root;
+
+    private AnimationTimer timer;
+    private int currentLevelIndex = 0;
+    private boolean isPaused = false;
+    private PauseMenu pauseMenu;
+
     @Override
     public void start(Stage stage) throws IOException {
-        StackPane root = new StackPane();
+        primaryStage = stage;
+        root = new StackPane();
+        scene = new Scene(root, WIDTH, HEIGHT);
+
+        stage.setTitle("Nimons!");
+        stage.setScene(scene);
+        stage.show();
+
+        showMainMenu();
+    }
+
+    public void showMainMenu() {
+        stopGameLoop();
+        cleanup();
+        MainMenu mainMenu = new MainMenu (this);
+        setRoot(mainMenu);
+    }
+
+    public void showHowToPlay() {
+        HowToPlayMenu helpMenu = new HowToPlayMenu(this);
+        setRoot(helpMenu);
+    }
+
+    public void goToStageSelect() {
+        StageSelectMenu selectMenu = new StageSelectMenu(this);
+        setRoot(selectMenu);
+    }
+
+    public void startGame(int levelIndex) {
+        this.currentLevelIndex = levelIndex;
+        System.out.println("Starting Level Index: " + levelIndex);
+        startGame();
+    }
+
+    public void startGame() {
+        stopGameLoop();
+
+        cleanup();
+
+        root.getChildren().clear();
+
         renderManager = new RenderManager(WIDTH, HEIGHT);
         roundManager = new RoundManager();
 
         Round round = new Round();
         roundManager.beginRound(round);
 
-        Canvas canvas = renderManager.getCanvas();
-
-
-        root.getChildren().add(canvas);
-        canvas.widthProperty().bind(root.widthProperty());
-        canvas.heightProperty().bind(root.heightProperty());
-        Scene scene = new Scene(root, WIDTH, HEIGHT);
-
-        stage.setTitle("Nimons!");
-        stage.setScene(scene);
-        stage.show();
-
-        inputManager = new InputManager();
+        inputManager = new InputManager(this);
         inputManager.setupControls(scene);
+
+        Canvas canvas = renderManager.getCanvas();
+        canvas.setWidth(WIDTH);
+        canvas.setHeight(HEIGHT);
+
+        canvas.setFocusTraversable(true);
+        setRoot(new StackPane(canvas));
 
         startGameLoop();
     }
 
+    private void cleanup() {
+        updateList.clear();
+        startList.clear();
+        isPaused = false;
+        pauseMenu = null;
+
+        if (PlayerManager.getInstance() != null) {
+            PlayerManager.getInstance().reset();
+        }
+    }
+
     private void startGameLoop(){
-        AnimationTimer timer = new AnimationTimer() {
+        if(timer != null) timer.stop();
+
+        timer = new AnimationTimer() {
             private long lastUpdate = 0;
             @Override
             public void handle(long now) {
@@ -78,6 +146,17 @@ public class NimonsCooked extends Application {
         timer.start();
     }
 
+    private void stopGameLoop() {
+        if(timer != null) {
+            timer.stop();
+        }
+    }
+
+    private void setRoot(Pane pane) {
+        root.getChildren().clear();
+        root.getChildren().add(pane);
+    }
+
     private void update(double dt){
         for(Updatable u : updateList){
             u.update(dt);
@@ -90,6 +169,65 @@ public class NimonsCooked extends Application {
 
     public static RenderManager getRenderManager(){
         return renderManager;
+    }
+
+    public void exitGame() {
+        primaryStage.close();;
+        System.exit(0);
+    }
+
+    public void retryGame() {
+        startGame(currentLevelIndex);
+    }
+
+    public void showStageSelect() {
+        stopGameLoop();
+        cleanup();
+        StageSelectMenu selectMenu = new StageSelectMenu(this);
+        setRoot(selectMenu);
+    }
+
+    public void finishGame(int score, int passed, int failed, boolean isWin) {
+        stopGameLoop();
+        if (isWin) {
+            LevelManager.getInstance().completeLevel(currentLevelIndex);
+        }
+
+        int targetScore = LevelManager.getInstance().getLevel(currentLevelIndex).targetScore;;
+        ResultMenu resultScreen = new ResultMenu(this, score, targetScore, passed, failed, isWin);
+        setRoot(resultScreen);
+    }
+
+    public void togglePause() {
+        if (isPaused) {
+            resumeGame();
+        } else {
+            pauseGame();
+        }
+    }
+
+    public void pauseGame() {
+        if (!isPaused) {
+            isPaused = true;
+            stopGameLoop();
+
+            pauseMenu = new PauseMenu(this);
+            root.getChildren().add(pauseMenu);
+        }
+    }
+
+    public boolean isGamePaused() {
+        return isPaused;
+    }
+
+    public void resumeGame() {
+        if (isPaused) {
+            isPaused = false;
+            root.getChildren().remove(pauseMenu);
+            pauseMenu = null;
+
+            timer.start();
+        }
     }
 
     public static void registerUpdate(Updatable updatable){

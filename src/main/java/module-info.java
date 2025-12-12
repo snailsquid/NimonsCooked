@@ -4,6 +4,7 @@ module com.ark.nimonscooked {
     requires java.desktop;
     requires java.compiler;
     requires javafx.graphics;
+    requires java.management;
 
 
     opens com.ark.nimonscooked to javafx.fxml;

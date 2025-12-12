@@ -214,8 +214,8 @@ public class SushiMap extends World implements Map {
             int x = (int) pos.x;
             int y = (int) pos.y;
             if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
-                Class<com.ark.nimonscooked.World.Entity> entityClass = 
-                    (Class<com.ark.nimonscooked.World.Entity>) entity.getClass();
+                Class<com.ark.nimonscooked.World.Entity> entityClass =
+                        (Class<com.ark.nimonscooked.World.Entity>) entity.getClass();
                 layout.get(x).get(y).setEntity(entityClass, entity);
             }
         }

@@ -18,12 +18,10 @@ public class GameRenderer extends Renderer<Entity> {
     private static final double TILE_SIZE = 50;
     private GraphicsContext gc;
     private RenderManager rm;
-    private static Color BACKGROUND_COLOR = Color.WHITE;
+    private static Color BACKGROUND_COLOR = Color.LIGHTGRAY;
     private EntityDisplayFactory factory ;
 
-    public GameRenderer(RenderManager rm){
-        this(rm, 200, 500, new Position(0,0));
-    }
+    public GameRenderer(RenderManager rm){this(rm, 800, 600, new Position(0,0));}
     public GameRenderer(RenderManager rm, double width, double height, Position position){
         super(width, height, position);
         this.rm = rm;

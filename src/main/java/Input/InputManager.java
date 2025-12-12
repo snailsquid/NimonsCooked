@@ -3,6 +3,7 @@ package Input;
 import com.ark.Player.Actions.Action;
 import com.ark.Player.Actions.DropPickupAction;
 import com.ark.Player.Actions.SwitchPlayerAction;
+import com.ark.nimonscooked.NimonsCooked;
 import com.ark.Player.Actions.UseAction;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -12,8 +13,10 @@ import java.util.Map;
 
 public class InputManager {
     public Map<KeyCode, Action> controls = new HashMap<>();
+    private final NimonsCooked app;
     public MovementInputControls wasd, arrows;
-    public InputManager(){
+    public InputManager(NimonsCooked app){
+        this.app = app;
         InputControls wasd = new MovementInputControls(KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D);
         InputControls arrows = new MovementInputControls(KeyCode.UP, KeyCode.DOWN, KeyCode.LEFT, KeyCode.RIGHT);
         InputControl dropPickup = new InputControl(KeyCode.J, new DropPickupAction(), "drop_pickup");
@@ -22,6 +25,8 @@ public class InputManager {
         registerControl(wasd);
         registerControl(dropPickup);
         registerControl(switchPlayer);
+
+        registerControl(new InputControl(KeyCode.P, new PauseAction(), "pause_game"));
         registerControl(use);
     }
     public void setupControls(Scene scene){
@@ -40,5 +45,12 @@ public class InputManager {
     }
     public void registerControl(InputControl control){
         this.controls.putIfAbsent(control.input, control.action);
+    }
+
+    private class PauseAction implements Action {
+        @Override
+        public void fire() {
+            app.togglePause(); // Memanggil method di NimonsCooked
+        }
     }
 }
