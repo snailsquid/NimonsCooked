@@ -29,6 +29,8 @@ public class Order implements Updatable {
     @Override
     public boolean equals(Object obj) {
         if(obj instanceof Order order){
+            System.out.println(this.recipe+" : "+ order.recipe);
+            System.out.println(this.orderNumber+" : "+ order.orderNumber);
             return order.recipe == this.recipe && order.orderNumber == this.orderNumber;
         }
         return false;

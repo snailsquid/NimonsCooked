@@ -1,8 +1,7 @@
 package com.ark.nimonscooked.World.Station;
 
-import com.ark.nimonscooked.Item.Ingredient;
-import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Items.Ingredient;
+import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Items.IngredientState;
 import com.ark.nimonscooked.World.Position;
 
@@ -114,7 +113,11 @@ public class CuttingStation extends StationEntity implements Station {
 
     @Override
     public boolean work(Item item) {
-        return place(item) ;
+        if(place(item)){
+            startWork();
+            return true;
+        }
+        return false;
     }
 
     @Override

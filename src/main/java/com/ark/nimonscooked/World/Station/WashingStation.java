@@ -1,7 +1,7 @@
 package com.ark.nimonscooked.World.Station;
 
 import com.ark.nimonscooked.Item.Item;
-import com.ark.nimonscooked.Item.Plate;
+import com.ark.nimonscooked.Item.Items.Utensil.Plate;
 import com.ark.nimonscooked.World.Position;
 
 import java.util.Stack;
@@ -43,7 +43,7 @@ public class WashingStation extends StationEntity implements Station {
         }
         while (plates.isEmpty() == false) {
             Plate plate = plates.pop();
-            if (plate.isDirty()) {
+            if (!plate.isClean()) {
                 dirtyPlates.push(plate);
             }
         }
@@ -80,7 +80,7 @@ public class WashingStation extends StationEntity implements Station {
     private void completeOneWash() {
         if (dirtyPlates.isEmpty() == false) {
             Plate plate = dirtyPlates.pop();
-            plate.wash();
+            plate.setCleanState(true);
             cleanPlates.push(plate);
         }
         progress = 0.0;
@@ -121,8 +121,9 @@ public class WashingStation extends StationEntity implements Station {
     public boolean work(Item item) {
         if (item instanceof Plate) {
             Plate plate = (Plate) item;
-            if (plate.isDirty()) {
+            if (!plate.isClean()) {
                 addDirtyPlate(plate);
+                startWork();
                 return true;
             }
         }

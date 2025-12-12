@@ -15,7 +15,7 @@ import java.util.*;
 
 public class OrderManager implements Updatable, Manager, Startable {
     Round round;
-    final double DELAY = 20;
+    final double DELAY = 5;
     final int MAX_ORDER = 5;
     List<Order> activeOrders = new ArrayList<>();
 
@@ -39,7 +39,7 @@ public class OrderManager implements Updatable, Manager, Startable {
     int count;
     final int DEFAULT_REWARD = 120;
     final int DEFAULT_PENALTY = 120;
-    final int DEFAULT_TIME = 60;
+    final int DEFAULT_TIME = 5;
     @Override
     public void update(double dt) {
         if(RoundManager.getActiveRound().getWorldManager().getCurrentWorld()!=null);
@@ -62,8 +62,8 @@ public class OrderManager implements Updatable, Manager, Startable {
     }
 
     public void removeOrder(Order order){
-        NimonsCooked.unregisterUpdate(this);
-        activeOrders.remove(order);
+        NimonsCooked.unregisterUpdate(order);
+        System.out.println("remove order "+ order+ " : "+ activeOrders.remove(order));
     }
 
     public void finishDish(Dish dish){
