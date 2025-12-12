@@ -5,8 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="20dafa83-d050-4953-adc5-0cc3fb27b099" name="Changes" comment="Merge branch 'development' into feat/item-inventory&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;src/main/java/com/ark/Player/Player.java&#10;#&#9;src/main/java/com/ark/Player/PlayerManager.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Game/Round/Round.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Interactable/InteractableEntity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Item/ItemEntity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Entity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Maps/SushiMap.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Tile.java">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ark/Player/Actions/ThrowAction.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/Player/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/Player/Player.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

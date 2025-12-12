@@ -143,9 +143,21 @@ public class Player extends MovableEntity {
         Position p = getFrontPosition();
         p.add(direction.getMovementVector());
         Tile t = world.getTile(p);
+        if(t==null)return;
         Entity entity = t.getEntity(InteractableEntity.class);
         if(entity == null){
             t.setEntity(ItemEntity.class,new ItemEntity(getInventory().getSlot().takeItem(), p));
+        }
+    }
+
+    public void dash(){
+        Position p = getFrontPosition();
+        p.add(direction.getMovementVector());
+        Tile t = world.getTile(p);
+        if(t==null)return;
+        Entity entity = t.getEntity(InteractableEntity.class);
+        if(entity == null && !t.isBlocking()){
+            world.moveEntity(this, p);
         }
     }
 

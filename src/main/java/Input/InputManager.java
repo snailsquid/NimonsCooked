@@ -20,10 +20,12 @@ public class InputManager {
         InputControl switchPlayer = new InputControl(KeyCode.I, new SwitchPlayerAction(), "switch_player");
         InputControl use = new InputControl(KeyCode.K, new UseAction(), "use");
         InputControl throwControl = new InputControl(KeyCode.L, new ThrowAction(), "throw");
+        InputControl dash = new InputControl(KeyCode.SPACE, new DashAction(), "dash");
         registerControl(wasd);
         registerControl(dropPickup);
         registerControl(switchPlayer);
         registerControl(throwControl);
+        registerControl(dash);
 
         registerControl(new InputControl(KeyCode.P, new PauseAction(), "pause_game"));
         registerControl(use);
