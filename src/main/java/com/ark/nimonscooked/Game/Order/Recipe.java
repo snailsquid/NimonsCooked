@@ -3,6 +3,7 @@ package com.ark.nimonscooked.Game.Order;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Recipe {
@@ -25,6 +26,9 @@ public class Recipe {
     public boolean hasSameIngredients(List<Ingredient> ingredients){
         List<Ingredient> sorted1 = new ArrayList<>(this.ingredients);
         List<Ingredient> sorted2 = new ArrayList<>(ingredients);
+        Collections.sort(sorted1);
+        Collections.sort(sorted2);
+        System.out.println("Comparing : \n"+sorted1+"\n"+sorted2);
         return sorted1.equals(sorted2);
     }
 

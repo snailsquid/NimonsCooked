@@ -39,7 +39,7 @@ public class OrderManager implements Updatable, Manager, Startable {
     double deltaTime;
     int count;
     final int DEFAULT_REWARD = 120;
-    final int DEFAULT_PENALTY = 120;
+    final int DEFAULT_PENALTY = 20;
     final int DEFAULT_TIME = 60;
     @Override
     public void update(double dt) {
@@ -59,7 +59,6 @@ public class OrderManager implements Updatable, Manager, Startable {
     private void addOrder(Order order){
         NimonsCooked.registerUpdate(order);
         activeOrders.add(order);
-        System.out.println("New Order! "+order);
     }
 
     public void removeOrder(Order order){

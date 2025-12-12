@@ -4,6 +4,7 @@ import com.ark.Player.Player;
 import com.ark.Player.PlayerManager;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Slot;
+import com.ark.nimonscooked.UI.CountdownUI;
 import com.ark.nimonscooked.UI.HeldItemUI;
 import com.ark.nimonscooked.UI.OrderUI;
 import com.ark.nimonscooked.UI.ProgressUI;
@@ -40,6 +41,8 @@ public class UIRenderer extends Renderer<UIElement> {
             if(progressUI.getProgressable().getProgress()!=0.0){
                 e.render(gc);
             }
+        } else {
+            e.render(gc);
         }
     }
 
