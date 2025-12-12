@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="20dafa83-d050-4953-adc5-0cc3fb27b099" name="Changes" comment="Merge branch 'development' into feat/item-inventory&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;src/main/java/com/ark/Player/Player.java&#10;#&#9;src/main/java/com/ark/Player/PlayerManager.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Game/Round/Round.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Interactable/InteractableEntity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Item/ItemEntity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Entity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Maps/SushiMap.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Tile.java">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Input/InputManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Input/InputManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/Player/PlayerManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/Player/PlayerManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/NimonsCooked.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/NimonsCooked.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Station/TrashStation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Station/TrashStation.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,6 +15,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Enum" />
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -60,17 +59,22 @@
     <option name="flattenPackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.NimonsCooked.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Run.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feat/main-menu&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.NimonsCooked.executor": "Run",
+    "Application.Run.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "feat/interaction-interactable",
+    "kotlin-language-version-configured": "true"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\github\NimonsCooked\src\main\resources\images" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="Run" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="com.ark.nimonscooked.Launcher" />
@@ -102,5 +106,12 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="feat: clear on every render" />
     <option name="LAST_COMMIT_MESSAGE" value="feat: clear on every render" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <default-breakpoints>
+        <breakpoint enabled="true" type="java-exception" />
+      </default-breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
