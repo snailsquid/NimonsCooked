@@ -14,11 +14,14 @@ public class ItemEntity extends InteractableEntity {
         this.item = item;
     }
 
-    @Override
-    public void interact(Player player) {
-    }
     public Item getItem(){
         return item;
     }
 
+    @Override
+    public String toString() {
+        return "ItemEntity{" +
+                "item=" + item +
+                '}';
+    }
 }

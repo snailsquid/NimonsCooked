@@ -5,6 +5,7 @@ import com.ark.Player.PlayerManager;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Slot;
 import com.ark.nimonscooked.UI.HeldItemUI;
+import com.ark.nimonscooked.UI.OrderUI;
 import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.World.Position;
 import javafx.scene.canvas.GraphicsContext;
@@ -32,6 +33,8 @@ public class UIRenderer extends Renderer<UIElement> {
 
         if (e instanceof HeldItemUI) {
             renderHeldItem();
+        } else if(e instanceof OrderUI orderUI){
+            e.render(gc);
         }
     }
 

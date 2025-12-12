@@ -17,8 +17,8 @@ public class SpriteManager {
                 Image img = new Image(SpriteManager.class.getResourceAsStream(path));
                 textures.put(itemName, img);
             } catch (Exception e) {
-                System.err.println("Gagal memuat gambar untuk item: " + itemName + ". Pastikan file ada di resources/images/" + itemName + ".png");
-                return null;
+//                System.err.println("Gagal memuat gambar untuk item: " + itemName + ". Pastikan file ada di resources/images/" + itemName + ".png");
+                textures.put(itemName, new Image(SpriteManager.class.getResourceAsStream(IMAGE_PATH+"fallback.png")));
             }
         }
         return textures.get(itemName);

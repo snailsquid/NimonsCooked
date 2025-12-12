@@ -1,18 +1,15 @@
 package com.ark.nimonscooked.World.Station;
 
+import com.ark.nimonscooked.Interactable.BlockEntity;
 import com.ark.nimonscooked.Interactable.InteractableEntity;
 import com.ark.nimonscooked.Item.Inventory;
 import com.ark.nimonscooked.Item.Item;
 
-public abstract class InventoryInteractable extends InteractableEntity {
+public abstract class InventoryInteractable extends BlockEntity {
     protected Inventory<Item> inventory;
 
-    protected InventoryInteractable() {
-        super();
-    }
-
-    protected InventoryInteractable(String name, com.ark.nimonscooked.World.Position position, boolean blocking, int layer) {
-        super(name, position, blocking, layer);
+    protected InventoryInteractable(String name, com.ark.nimonscooked.World.Position position) {
+        super(name, position);
     }
 
     public Inventory<Item> getInventory() {

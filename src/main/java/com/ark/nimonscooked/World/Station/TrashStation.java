@@ -9,14 +9,19 @@ public class TrashStation extends StationEntity implements Station {
     }
 
     @Override
-    public Item work(Item item) {
+    public boolean work(Item item) {
         // TODO: Implement trash disposal logic
         System.out.println("Disposing item: " + item);
-        return null;
+        return false;
     }
 
     @Override
     public Item take() {
         return null;
+    }
+
+    @Override
+    public boolean canWork(Item item) {
+        return true;
     }
 }
