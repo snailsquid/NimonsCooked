@@ -11,6 +11,7 @@ import com.ark.nimonscooked.UI.Menu.StageSelectMenu;
 import com.ark.nimonscooked.UI.Menu.ResultMenu;
 import com.ark.nimonscooked.Game.Level.LevelManager;
 import com.ark.nimonscooked.UI.Menu.PauseMenu;
+import com.ark.Player.PlayerManager;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -44,9 +45,7 @@ public class NimonsCooked extends Application {
     private static StackPane root;
 
     private AnimationTimer timer;
-
     private int currentLevelIndex = 0;
-
     private boolean isPaused = false;
     private PauseMenu pauseMenu;
 
@@ -65,6 +64,7 @@ public class NimonsCooked extends Application {
 
     public void showMainMenu() {
         stopGameLoop();
+        cleanup();
         MainMenu mainMenu = new MainMenu (this);
         setRoot(mainMenu);
     }
@@ -86,6 +86,10 @@ public class NimonsCooked extends Application {
     }
 
     public void startGame() {
+        stopGameLoop();
+
+        cleanup();
+
         root.getChildren().clear();
 
         renderManager = new RenderManager(WIDTH, HEIGHT);
@@ -94,14 +98,28 @@ public class NimonsCooked extends Application {
         Round round = new Round();
         roundManager.beginRound(round);
 
-        Canvas canvas = renderManager.getCanvas();
-
         inputManager = new InputManager(this);
         inputManager.setupControls(scene);
 
-        setRoot(new StackPane(renderManager.getCanvas()));
+        Canvas canvas = renderManager.getCanvas();
+        canvas.setWidth(WIDTH);
+        canvas.setHeight(HEIGHT);
+
+        canvas.setFocusTraversable(true);
+        setRoot(new StackPane(canvas));
 
         startGameLoop();
+    }
+
+    private void cleanup() {
+        updateList.clear();
+        startList.clear();
+        isPaused = false;
+        pauseMenu = null;
+
+        if (PlayerManager.getInstance() != null) {
+            PlayerManager.getInstance().reset();
+        }
     }
 
     private void startGameLoop(){
@@ -164,6 +182,7 @@ public class NimonsCooked extends Application {
 
     public void showStageSelect() {
         stopGameLoop();
+        cleanup();
         StageSelectMenu selectMenu = new StageSelectMenu(this);
         setRoot(selectMenu);
     }
@@ -174,7 +193,7 @@ public class NimonsCooked extends Application {
             LevelManager.getInstance().completeLevel(currentLevelIndex);
         }
 
-        int targetScore = 100;
+        int targetScore = LevelManager.getInstance().getLevel(currentLevelIndex).targetScore;;
         ResultMenu resultScreen = new ResultMenu(this, score, targetScore, passed, failed, isWin);
         setRoot(resultScreen);
     }

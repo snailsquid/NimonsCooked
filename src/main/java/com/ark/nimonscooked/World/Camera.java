@@ -11,9 +11,8 @@ public class Camera extends Rectangle{
     public Camera(World world, int width, int height, Position position){
         super(width, height, position);
         this.WORLD = world;
-        if(activeCamera == null){
-            setActiveCamera();
-        }
+
+        setActiveCamera();
     }
 
     public void setActiveCamera(){
