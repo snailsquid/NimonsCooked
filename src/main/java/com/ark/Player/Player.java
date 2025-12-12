@@ -163,6 +163,7 @@ public class Player extends MovableEntity {
     }
 
     public void dash(){
+        prevPosition = new Position(getPosition());
         Position p = getFrontPosition();
         p.add(direction.getMovementVector());
         Tile t = world.getTile(p);
@@ -176,4 +177,8 @@ public class Player extends MovableEntity {
     }
 
     public PlayerInventory getInventory(){return inventory;}
+
+    public int getId() {
+        return id;
+    }
 }
