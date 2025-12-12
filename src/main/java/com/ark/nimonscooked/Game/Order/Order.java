@@ -56,11 +56,13 @@ public class Order implements Updatable {
         manager.removeOrder(this);
         manager.round.getScoreManager().addScore(-penalty);
         manager.round.removeUIElement(orderUI);
+        manager.onFail();
     }
     public void success(){
         manager.removeOrder(this);
         manager.round.getScoreManager().addScore(reward);
         manager.round.removeUIElement(orderUI);
         NimonsCooked.unregisterUpdate(this);
+        manager.onSuccess();
     }
 }

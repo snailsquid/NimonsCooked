@@ -145,4 +145,8 @@ public class StageSelectMenu extends VBox {
         }
         return btn;
     }
+
+    public LevelManager getLevelManager() {
+        return levelManager;
+    }
 }

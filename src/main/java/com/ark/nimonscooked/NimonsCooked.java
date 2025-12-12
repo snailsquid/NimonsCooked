@@ -2,6 +2,7 @@ package com.ark.nimonscooked;
 
 import Input.InputManager;
 
+import com.ark.nimonscooked.Game.Order.OrderManager;
 import com.ark.nimonscooked.Game.Round.Round;
 import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.Renderer.RenderManager;
@@ -32,6 +33,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import static javafx.scene.paint.Color.BLUE;
 
 public class NimonsCooked extends Application {
+    public NimonsCooked(){
+        if(instance!=null)
+            instance = this;
+    }
     private static RenderManager renderManager;
     private static RoundManager roundManager;
     private InputManager inputManager;
@@ -39,6 +44,13 @@ public class NimonsCooked extends Application {
     private static List<Updatable> updateList = new CopyOnWriteArrayList<>();
     private static List<Startable> startList = new ArrayList<>();
 
+    private static NimonsCooked instance;
+    public static NimonsCooked getInstance(){
+        if(instance == null){
+            instance = new NimonsCooked();
+        }
+        return instance;
+    }
 
     private static Stage primaryStage;
     private static Scene scene;
@@ -95,7 +107,7 @@ public class NimonsCooked extends Application {
         renderManager = new RenderManager(WIDTH, HEIGHT);
         roundManager = new RoundManager();
 
-        Round round = new Round();
+        Round round = new Round(300);
         roundManager.beginRound(round);
 
         inputManager = new InputManager(this);
@@ -187,7 +199,17 @@ public class NimonsCooked extends Application {
         setRoot(selectMenu);
     }
 
-    public void finishGame(int score, int passed, int failed, boolean isWin) {
+    public void endGame(){
+        if(RoundManager.getActiveRound().getScoreManager().getCurrentScore()>=100){
+            finishGame(true);
+        }
+    }
+
+    public void finishGame(boolean isWin) {
+        int score = RoundManager.getActiveRound().getScoreManager().getCurrentScore();
+        OrderManager orderManager = RoundManager.getActiveRound().getOrderManager();
+        int failed = orderManager.getFailCount();
+        int passed = orderManager.getSuccessCount();
         stopGameLoop();
         if (isWin) {
             LevelManager.getInstance().completeLevel(currentLevelIndex);

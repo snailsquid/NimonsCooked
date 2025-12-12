@@ -15,9 +15,10 @@ import java.util.*;
 
 public class OrderManager implements Updatable, Manager, Startable {
     Round round;
-    final double DELAY = 5;
+    final double DELAY = 20;
     final int MAX_ORDER = 5;
     List<Order> activeOrders = new ArrayList<>();
+    final int MAX_FAIL = 5;
 
     public OrderManager(Round round){
         this.round = round;
@@ -39,7 +40,7 @@ public class OrderManager implements Updatable, Manager, Startable {
     int count;
     final int DEFAULT_REWARD = 120;
     final int DEFAULT_PENALTY = 120;
-    final int DEFAULT_TIME = 5;
+    final int DEFAULT_TIME = 60;
     @Override
     public void update(double dt) {
         if(RoundManager.getActiveRound().getWorldManager().getCurrentWorld()!=null);
@@ -66,6 +67,21 @@ public class OrderManager implements Updatable, Manager, Startable {
         activeOrders.remove(order);
     }
 
+    int failCount = 0;
+    int failConsec = 0;
+    int successCount = 0;
+    public void onSuccess(){
+        failConsec = 0;
+        successCount++;
+    }
+    public void onFail(){
+        failCount++;
+        failConsec++;
+        if(failConsec > MAX_FAIL){
+            NimonsCooked.getInstance().finishGame(false);
+        }
+    }
+
     public void finishDish(Dish dish){
         List<Ingredient> ingredients = dish.getContents();
         for(Order order: activeOrders){
@@ -80,10 +96,19 @@ public class OrderManager implements Updatable, Manager, Startable {
     @Override
     public void reset(){
         count = 0;
+        failCount = 0;
     }
 
     @Override
     public void start() {
         addRandomOrder();
+    }
+
+    public int getFailCount() {
+        return failCount;
+    }
+
+    public int getSuccessCount() {
+        return successCount;
     }
 }

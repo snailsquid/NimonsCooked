@@ -44,12 +44,16 @@ public class CookingStation extends StationEntity implements Station, Updatable,
         if(item == null){
             Ingredient ingredient = placedDevice.takeIngredient();
             player.getInventory().getSlot().place(ingredient);
-            burnTimer.pause();
-            cookTimer.pause();
+            if(burnTimer != null){
+                burnTimer.pause();
+                cookTimer.pause();
+            }
         }else if(item instanceof Plate plate){
             plate.addItem(placedDevice.takeIngredient());
-            burnTimer.pause();
-            cookTimer.pause();
+            if(burnTimer !=null){
+                burnTimer.pause();
+                cookTimer.pause();
+            }
         }else{
             if(!canDrop(item)) return;
 
