@@ -1,4 +1,7 @@
 package com.ark.nimonscooked;
 
-public class UIElement {
+import javafx.scene.canvas.GraphicsContext;
+
+public abstract class UIElement {
+    public abstract void render(GraphicsContext gc);
 }

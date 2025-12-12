@@ -8,13 +8,13 @@ public abstract class StationEntity extends InventoryInteractable {
     private final WorkstationType type;
 
     protected StationEntity(String name, WorkstationType type, Position position) {
-        super(name, position, true, 5);
+        super(name, position);
         this.type = type;
         this.inventory = new Inventory<>(1);
     }
 
     protected StationEntity(String name, WorkstationType type, Position position, int inventorySize) {
-        super(name, position, true, 5);
+        super(name, position);
         this.type = type;
         this.inventory = new Inventory<>(inventorySize);
     }

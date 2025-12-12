@@ -118,15 +118,15 @@ public class WashingStation extends StationEntity implements Station {
     }
 
     @Override
-    public Item work(Item item) {
+    public boolean work(Item item) {
         if (item instanceof Plate) {
             Plate plate = (Plate) item;
             if (plate.isDirty()) {
                 addDirtyPlate(plate);
-                return null;
+                return true;
             }
         }
-        return item;
+        return false;
     }
 
     @Override
@@ -165,5 +165,10 @@ public class WashingStation extends StationEntity implements Station {
         if (executor != null && executor.isShutdown() == false) {
             executor.shutdown();
         }
+    }
+
+    @Override
+    public boolean canWork(Item item) {
+        return item instanceof Plate;
     }
 }

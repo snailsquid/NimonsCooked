@@ -1,6 +1,11 @@
 package com.ark.nimonscooked.World;
 
 import com.ark.nimonscooked.Game.Order.Recipe;
+import com.ark.nimonscooked.Game.Round.RoundManager;
+import com.ark.nimonscooked.Interactable.BlockEntity;
+import com.ark.nimonscooked.Interactable.InteractableEntity;
+import com.ark.nimonscooked.Item.ItemEntity;
+import com.ark.nimonscooked.World.Station.PlateStorage;
 import javafx.geometry.Pos;
 
 import java.util.ArrayList;
@@ -9,10 +14,11 @@ import java.util.List;
 public abstract class World {
     protected String name;
     protected List<List<Tile>> layout = new ArrayList<>();
-    protected List<Recipe> allowedRecipes;
+    protected List<Recipe> allowedRecipes = new ArrayList<>();
     protected final int WIDTH, HEIGHT;
     protected static Camera activeCamera;
     protected final WorldManager worldManager;
+    private PlateStorage plateStorage;
 
     public World(WorldManager worldManager, int width, int height){
         this.worldManager = worldManager;
@@ -44,18 +50,19 @@ public abstract class World {
         getTile(destination).setEntity(e.getConcreteClass(), e);
         e.setPosition(destination);
     }
-    public static <T extends Entity> T spawn(T entity){
-        return spawn(WorldManager.getCurrentWorld(), entity);
+    public static <T extends Entity> boolean spawn(T entity){
+        return spawn(RoundManager.getActiveRound().getWorldManager().getCurrentWorld(), entity);
     }
-    public static <T extends Entity> T spawn(World world, T entity){
+    public static <T extends Entity> boolean spawn(World world, T entity){
         entity.setWorld(world);
         Tile t = world.getTile(entity.position);
-        T e = t.setEntity(entity.getConcreteClass(), entity);
+        if(t == null) return false;
+        Entity e = t.setEntity(entity.getConcreteClass(), entity);
         if(e != null){
             System.out.println("There's already "+e.getName()+" in this location, overriding");
         }
-        System.out.println("Spawned "+ entity.getName() + " at "+ entity.getPosition());
-        return e;
+        System.out.println("Spawned "+ entity );
+        return true;
     };
     public abstract void load();
     public abstract void unload();
@@ -75,4 +82,11 @@ public abstract class World {
         spawnEntity(type, e);
     }
     public abstract List<Position> getChefSpawnPoints();
+
+    public PlateStorage getPlateStorage(){
+        return plateStorage;
+    }
+    protected void setPlateStorage(PlateStorage plateStorage){
+        this.plateStorage = plateStorage;
+    }
 }

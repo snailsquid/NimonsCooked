@@ -14,14 +14,21 @@ import javafx.stage.Stage;
 
 import javax.annotation.processing.ProcessingEnvironment;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import static javafx.scene.paint.Color.BLUE;
 
 public class NimonsCooked extends Application {
     private static RenderManager renderManager;
-    private RoundManager roundManager;
+    private static RoundManager roundManager;
     private InputManager inputManager;
     private static double WIDTH = 640, HEIGHT = 480;
+    private static List<Updatable> updateList = new CopyOnWriteArrayList<>();
+    private static List<Startable> startList = new ArrayList<>();
+
     @Override
     public void start(Stage stage) throws IOException {
         StackPane root = new StackPane();
@@ -65,10 +72,16 @@ public class NimonsCooked extends Application {
                 render();
             }
         };
+        for(Startable startable : startList){
+            startable.start();
+        }
         timer.start();
     }
 
     private void update(double dt){
+        for(Updatable u : updateList){
+            u.update(dt);
+        }
     }
 
     private void render(){
@@ -77,5 +90,21 @@ public class NimonsCooked extends Application {
 
     public static RenderManager getRenderManager(){
         return renderManager;
+    }
+
+    public static void registerUpdate(Updatable updatable){
+        updateList.add(updatable);
+    }
+
+    public static void unregisterUpdate(Updatable updatable){
+        updateList.remove(updatable);
+    }
+
+    public static void registerStart(Startable startable){
+        startList.add(startable);
+    }
+
+    public static RoundManager getRoundManager(){
+        return roundManager;
     }
 }
