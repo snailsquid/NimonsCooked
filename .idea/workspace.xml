@@ -6,7 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="20dafa83-d050-4953-adc5-0cc3fb27b099" name="Changes" comment="Merge branch 'development' into feat/item-inventory&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;src/main/java/com/ark/Player/Player.java&#10;#&#9;src/main/java/com/ark/Player/PlayerManager.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Game/Round/Round.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Interactable/InteractableEntity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Item/ItemEntity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Entity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Maps/SushiMap.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Tile.java">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Renderer/Display/Entity/PlayerDisplay.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Renderer/Display/Entity/PlayerDisplay.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Order/OrderManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Order/OrderManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Renderer/SpriteManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Renderer/SpriteManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/CountdownUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/CountdownUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/OrderUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/OrderUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/ScoreUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/ScoreUI.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -107,12 +111,5 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="feat: clear on every render" />
     <option name="LAST_COMMIT_MESSAGE" value="feat: clear on every render" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <default-breakpoints>
-        <breakpoint enabled="true" type="java-exception" />
-      </default-breakpoints>
-    </breakpoint-manager>
   </component>
 </project>

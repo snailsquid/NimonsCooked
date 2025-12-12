@@ -16,7 +16,7 @@ import java.util.*;
 public class OrderManager implements Updatable, Manager, Startable {
     Round round;
     final double DELAY = 20;
-    final int MAX_ORDER = 5;
+    final int MAX_ORDER = 3;
     List<Order> activeOrders = new ArrayList<>();
     final int MAX_FAIL = 5;
 
