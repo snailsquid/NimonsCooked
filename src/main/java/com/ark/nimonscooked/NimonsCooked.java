@@ -105,7 +105,7 @@ public class NimonsCooked extends Application {
         startGame();
     }
 
-    final static float DEFAULT_TIME = 5;
+    final static float DEFAULT_TIME = 300;
     public void startGame() {
         stopGameLoop();
 

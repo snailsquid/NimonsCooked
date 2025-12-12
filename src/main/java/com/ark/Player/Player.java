@@ -90,6 +90,7 @@ public class Player extends MovableEntity {
         return World.spawn(world, e);
     }
 
+    private Station workingStation;
     public void use(){
         Tile front = getFrontTile();
         if(front == null) return;
@@ -98,6 +99,7 @@ public class Player extends MovableEntity {
         if((entity instanceof Station station)) {
             if(station.work(item)){
                 inventory.getSlot().takeItem();
+                workingStation = station;
             }else{
                 if(item == null){
                     Item took = station.take();
@@ -150,6 +152,16 @@ public class Player extends MovableEntity {
         }
     }
 
+    @Override
+    public void move(Movement movement) {
+        super.move(movement);
+        Position p = new Position(position);
+        p.add(movement);
+        Tile t = world.getTile(p);
+        if(t == null || t.isBlocking() || workingStation == null) {return;}
+        workingStation.stopWork();
+    }
+
     public void dash(){
         Position p = getFrontPosition();
         p.add(direction.getMovementVector());
@@ -158,6 +170,8 @@ public class Player extends MovableEntity {
         Entity entity = t.getEntity(InteractableEntity.class);
         if(entity == null && !t.isBlocking()){
             world.moveEntity(this, p);
+            if(workingStation!=null)
+                workingStation.stopWork();
         }
     }
 
