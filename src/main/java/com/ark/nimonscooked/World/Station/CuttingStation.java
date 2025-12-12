@@ -1,8 +1,10 @@
 package com.ark.nimonscooked.World.Station;
 
+import com.ark.Player.Player;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Items.IngredientState;
+import com.ark.nimonscooked.Item.Items.Utensil.Plate;
 import com.ark.nimonscooked.World.Position;
 
 import java.util.concurrent.Executors;
@@ -121,10 +123,22 @@ public class CuttingStation extends StationEntity implements Station {
     }
 
     @Override
-    public Item take() {
-        if (isWorking()) {
-            return null;
+    public boolean canDrop(Item item) {
+        return(item instanceof Plate);
+    }
+
+    @Override
+    public void dropPickup(Player player) {
+        Item item = player.getInventory().getSlot().peek();
+        if(item instanceof Plate plate){
+            stopWork();
+            plate.addItem(take());
         }
+    }
+
+    @Override
+    public Item take() {
+        stopWork();
         Item item = inventory.getSlot(0).takeItem();
         if (item != null) {
             progress = 0.0;

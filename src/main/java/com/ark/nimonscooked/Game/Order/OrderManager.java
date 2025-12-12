@@ -63,7 +63,6 @@ public class OrderManager implements Updatable, Manager, Startable {
 
     public void removeOrder(Order order){
         NimonsCooked.unregisterUpdate(order);
-        System.out.println("remove order "+ order+ " : "+ activeOrders.remove(order));
     }
 
     public void finishDish(Dish dish){
