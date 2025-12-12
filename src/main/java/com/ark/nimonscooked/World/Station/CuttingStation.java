@@ -5,6 +5,7 @@ import com.ark.nimonscooked.Item.Items.Ingredient;
 import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Items.IngredientState;
 import com.ark.nimonscooked.Item.Items.Utensil.Plate;
+import com.ark.nimonscooked.UI.Progressable;
 import com.ark.nimonscooked.World.Position;
 
 import java.util.concurrent.Executors;
@@ -12,7 +13,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-public class CuttingStation extends StationEntity implements Station {
+public class CuttingStation extends StationEntity implements Station, Progressable {
     private static final double WORK_DURATION = 3.0;
     private static final long TICK_INTERVAL_MS = 100;
 
@@ -105,8 +106,8 @@ public class CuttingStation extends StationEntity implements Station {
         return working;
     }
 
-    public double getProgress() {
-        return Math.min(progress, 1.0);
+    public float getProgress() {
+        return (float)Math.min(progress, 1.0);
     }
 
     public double getWorkDuration() {

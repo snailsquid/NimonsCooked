@@ -10,10 +10,11 @@ import com.ark.nimonscooked.Item.Items.Utensil.FryingPan;
 import com.ark.nimonscooked.Item.Items.Utensil.Plate;
 import com.ark.nimonscooked.NimonsCooked;
 import com.ark.nimonscooked.Timer.Timer;
+import com.ark.nimonscooked.UI.Progressable;
 import com.ark.nimonscooked.Updatable;
 import com.ark.nimonscooked.World.Position;
 
-public class CookingStation extends StationEntity implements Station, Updatable {
+public class CookingStation extends StationEntity implements Station, Updatable, Progressable {
     CookingDevice placedDevice;
 
     final static int BURNED_TIME = 24;
@@ -114,6 +115,13 @@ public class CookingStation extends StationEntity implements Station, Updatable 
             ingredient.setState(IngredientState.COOKED);
         }
 
-        placedDevice.getIngredient().setCookPercentage((float) burnTimer.getElapsedTime() /(COOKED_TIME*1000));
+        placedDevice.getIngredient().setCookPercentage(getProgress());
+    }
+
+    @Override
+    public float getProgress() {
+        if(burnTimer==null) return 0.0f;
+        if(placedDevice== null || placedDevice.getCurrentDish().isEmpty()) return 0.0f;
+        return (float) burnTimer.getElapsedTime()/(COOKED_TIME*1000);
     }
 }
