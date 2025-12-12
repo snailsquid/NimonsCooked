@@ -21,16 +21,17 @@ public class PlayerDisplay extends EntityDisplay {
         super(e);
         player = e;
         renderPosition = new Vector(player.getPrevPosition());
-        tweenPlayers.putIfAbsent(player.getId(), new VectorTweener(renderPosition, player.getPosition(), 0.1f, VectorTweener.Ease.CUBIC_OUT));
+        VectorTweener newTween =new VectorTweener(renderPosition, player.getPosition(), 0.2f, VectorTweener.Ease.CUBIC_OUT) ;
+        tweenPlayers.putIfAbsent(player.getId(), newTween);
         VectorTweener tween = tweenPlayers.get(player.getId());
         if(!tween.isLerping()){
             if(!tween.getTargetVector().equals(player.getPosition())){
-                tweenPlayers.put(player.getId(), new VectorTweener(renderPosition, player.getPosition(), 0.1f, VectorTweener.Ease.CUBIC_OUT));
+                tweenPlayers.put(player.getId(), newTween);
             }
         }else{
             if(!tween.getTargetVector().equals(player.getPosition())){
                 tween.endLerp();
-                tweenPlayers.put(player.getId(), new VectorTweener(renderPosition, player.getPosition(), 0.1f, VectorTweener.Ease.CUBIC_OUT));
+                tweenPlayers.put(player.getId(), newTween);
             }
         }
     }
