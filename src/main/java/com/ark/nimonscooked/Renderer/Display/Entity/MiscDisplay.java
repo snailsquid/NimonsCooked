@@ -16,7 +16,22 @@ public class MiscDisplay extends EntityDisplay {
         double size = GameRenderer.getTileSize();
         Position p = entity.getPosition();
         gc.setGlobalAlpha(1.0);
-        gc.setFill(Color.WHITE); // Default white for now
+
+        String name = entity.getName();
+
+        if (name.contains("Wall")) {
+            gc.setFill(Color.BLACK);
+        } else if (name.contains("Station") || name.contains("Storage") || name.contains("Counter")) {
+            gc.setFill(Color.BROWN);
+        } else {
+            gc.setFill(Color.MAGENTA);
+        }
+
         gc.fillRect(p.x * size, p.y * size, size, size);
+
+        gc.setStroke(Color.BLACK);
+        gc.setLineWidth(1);
+        gc.strokeRect(p.x * size, p.y * size, size, size);
+
     }
 }

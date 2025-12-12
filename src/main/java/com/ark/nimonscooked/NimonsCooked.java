@@ -30,7 +30,7 @@ public class NimonsCooked extends Application {
     private static RenderManager renderManager;
     private RoundManager roundManager;
     private InputManager inputManager;
-    private static double WIDTH = 640, HEIGHT = 480;
+    private static double WIDTH = 800, HEIGHT = 600;
 
     private static Stage primaryStage;
     private static Scene scene;
@@ -79,6 +79,7 @@ public class NimonsCooked extends Application {
     }
 
     public void startGame() {
+        stopGameLoop();
         root.getChildren().clear();
 
         renderManager = new RenderManager(WIDTH, HEIGHT);
@@ -87,12 +88,15 @@ public class NimonsCooked extends Application {
         Round round = new Round();
         roundManager.beginRound(round);
 
-        Canvas canvas = renderManager.getCanvas();
-
         inputManager = new InputManager(this);
         inputManager.setupControls(scene);
 
-        setRoot(new StackPane(renderManager.getCanvas()));
+        Canvas canvas = renderManager.getCanvas();
+        canvas.setWidth(WIDTH);
+        canvas.setHeight(HEIGHT);
+
+        canvas.setFocusTraversable(true);
+        setRoot(new StackPane(canvas));
 
         startGameLoop();
     }
@@ -136,7 +140,7 @@ public class NimonsCooked extends Application {
         renderManager.render();
     }
 
-    public static RenderManager getRenderManager(){
+    public static RenderManager getRenderManager() {
         return renderManager;
     }
 

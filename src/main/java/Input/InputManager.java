@@ -24,7 +24,7 @@ public class InputManager {
         registerControl(dropPickup);
         registerControl(switchPlayer);
 
-        registerControl(new InputControl(KeyCode.ESCAPE, new PauseAction(), "pause_game"));
+        registerControl(new InputControl(KeyCode.P, new PauseAction(), "pause_game"));
     }
     public void setupControls(Scene scene){
         scene.setOnKeyPressed(e->{

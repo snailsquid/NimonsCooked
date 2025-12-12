@@ -16,6 +16,9 @@ public class MovableEntity extends Entity implements Movable, Directional {
         direction = movement.direction;
         Position p = new Position(position);
         p.add(movement);
+
+        System.out.println("Player: " + p.x + ", " + p.y);
+
         Tile t = world.getTile(p);
         if(t == null || t.isBlocking()) {return;}
 

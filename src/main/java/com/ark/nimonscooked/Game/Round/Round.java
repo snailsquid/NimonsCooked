@@ -1,7 +1,6 @@
 package com.ark.nimonscooked.Game.Round;
 
 import com.ark.Player.PlayerManager;
-import com.ark.nimonscooked.Game.Level.LevelManager;
 import com.ark.nimonscooked.Game.Order.OrderManager;
 import com.ark.nimonscooked.Game.Score.ScoreManager;
 import com.ark.nimonscooked.UI.HeldItemUI;
@@ -19,8 +18,10 @@ public class Round {
     private ScoreManager scoreManager;
     private final int PLAYER_COUNT = 2;
 
+    private List<UIElement> elements;
+
     public Round(){
-        System.out.println(this);
+        System.out.println("Initializing Round...");
         worldManager = new WorldManager(this);
         playerManager = new PlayerManager();
         orderManager = new OrderManager();
@@ -31,13 +32,14 @@ public class Round {
 
     }
     public void begin(){
+        System.out.println("Round Begin: Switching Map...");
         worldManager.switchMap(new SushiMap(worldManager));
     }
+
     public void end(){
-        
+        System.out.println("Round Ended.");
     }
 
-    List<UIElement> elements;
     public List<UIElement> getUIElements(){
         return elements;
     }
