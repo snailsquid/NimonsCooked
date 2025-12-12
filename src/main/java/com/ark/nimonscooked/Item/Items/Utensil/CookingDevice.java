@@ -39,4 +39,9 @@ public abstract class CookingDevice extends KitchenUtensil {
                 ", dish="+ getCurrentDish()+
                 '}';
     }
+
+    public CookingDevice getPlacedDevice() {
+        return placedDevice;
+    }
+
 }
