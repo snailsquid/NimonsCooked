@@ -20,6 +20,14 @@ public abstract class World {
     protected final WorldManager worldManager;
     private PlateStorage plateStorage;
 
+    public int getWIDTH() {
+        return WIDTH;
+    }
+
+    public int getHEIGHT() {
+        return HEIGHT;
+    }
+
     public World(WorldManager worldManager, int width, int height){
         this.worldManager = worldManager;
         WIDTH = width;

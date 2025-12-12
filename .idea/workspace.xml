@@ -5,13 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="20dafa83-d050-4953-adc5-0cc3fb27b099" name="Changes" comment="Merge branch 'development' into feat/item-inventory&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;src/main/java/com/ark/Player/Player.java&#10;#&#9;src/main/java/com/ark/Player/PlayerManager.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Game/Round/Round.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Interactable/InteractableEntity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/Item/ItemEntity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Entity.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Maps/SushiMap.java&#10;#&#9;src/main/java/com/ark/nimonscooked/World/Tile.java">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/ScoreUI.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Order/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Order/Order.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Order/OrderManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Order/OrderManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Order/Recipe.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Order/Recipe.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Round/Round.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Round/Round.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Score/ScoreManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Game/Score/ScoreManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/NimonsCooked.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/NimonsCooked.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/Menu/StageSelectMenu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/Menu/StageSelectMenu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Station/CookingStation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/Station/CookingStation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Renderer/UIRenderer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/Renderer/UIRenderer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/CountdownUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/CountdownUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/OrderUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/UI/OrderUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/World.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ark/nimonscooked/World/World.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +26,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Enum" />
-        <option value="Class" />
         <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -65,17 +69,17 @@
     <option name="flattenPackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.NimonsCooked.executor": "Run",
-    "Application.Run.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "development",
-    "kotlin-language-version-configured": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.NimonsCooked.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Run.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;development&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\github\NimonsCooked\src\main\resources\images" />

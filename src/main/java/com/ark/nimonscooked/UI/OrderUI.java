@@ -1,10 +1,13 @@
 package com.ark.nimonscooked.UI;
 
 import com.ark.nimonscooked.Game.Order.Order;
+import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.Item.Items.Ingredient;
+import com.ark.nimonscooked.Renderer.GameRenderer;
 import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.Vector;
+import com.ark.nimonscooked.World.WorldManager;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -50,7 +53,7 @@ public class OrderUI extends UIElement {
         incrementPosition(new Vector(0, height+p*4));
     }
     public static void resetPosition(){
-        lastPosition = new Position(0,20);
+        lastPosition = new Position((int)GameRenderer.getTileSize()*RoundManager.getActiveRound().getWorldManager().getCurrentWorld().getWIDTH(),20);
     }
     public static void incrementPosition(Vector increment){
         lastPosition.add(increment);

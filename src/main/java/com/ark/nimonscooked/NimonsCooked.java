@@ -44,6 +44,14 @@ public class NimonsCooked extends Application {
     private static List<Updatable> updateList = new CopyOnWriteArrayList<>();
     private static List<Startable> startList = new ArrayList<>();
 
+    public static double getWIDTH() {
+        return WIDTH;
+    }
+
+    public static double getHEIGHT() {
+        return HEIGHT;
+    }
+
     private static NimonsCooked instance;
     public static NimonsCooked getInstance(){
         if(instance == null){
@@ -97,6 +105,7 @@ public class NimonsCooked extends Application {
         startGame();
     }
 
+    final static float DEFAULT_TIME = 300;
     public void startGame() {
         stopGameLoop();
 
@@ -107,7 +116,7 @@ public class NimonsCooked extends Application {
         renderManager = new RenderManager(WIDTH, HEIGHT);
         roundManager = new RoundManager();
 
-        Round round = new Round(300);
+        Round round = new Round(DEFAULT_TIME);
         roundManager.beginRound(round);
 
         inputManager = new InputManager(this);
@@ -202,7 +211,7 @@ public class NimonsCooked extends Application {
     public void endGame(){
         if(RoundManager.getActiveRound().getScoreManager().getCurrentScore()>=100){
             finishGame(true);
-        }
+        }else finishGame(false);
     }
 
     public void finishGame(boolean isWin) {
