@@ -1,7 +1,9 @@
 package com.ark.nimonscooked.Renderer.Display.Entity;
 
 import com.ark.nimonscooked.Item.ItemEntity;
+import com.ark.nimonscooked.Item.Items.Ingredient;
 import com.ark.nimonscooked.Renderer.GameRenderer;
+import com.ark.nimonscooked.Renderer.SpriteManager;
 import com.ark.nimonscooked.World.Entity;
 import com.ark.nimonscooked.World.Position;
 import javafx.scene.canvas.GraphicsContext;
@@ -16,9 +18,21 @@ public class IngredientDisplay extends EntityDisplay {
     public void draw(GraphicsContext gc) {
         double size = GameRenderer.getTileSize();
         Position p = entity.getPosition();
-        gc.setGlobalAlpha(1.0);
-        gc.setFill(colorFromString(entity.getName()));
-        gc.fillRect(p.x*size, p.y*size, size, size);
+
+        if (entity.getItem() instanceof Ingredient ingredient) {
+            String name = ingredient.getName().toLowerCase().replace(" ", "_");
+            String state = ingredient.getState().toString().toLowerCase();
+            String imageName = "item_" + name + "_" + state;
+
+            var img = SpriteManager.getItemImage(imageName);
+
+            if (img != null) {
+                gc.drawImage(img, p.x * size, p.y * size, size, size);
+            } else {
+                gc.setFill(colorFromString(entity.getName()));
+                gc.fillRect(p.x * size, p.y * size, size, size);
+            }
+        }
     }
     public static Color colorFromString(String input) {
         int hash = input.hashCode();

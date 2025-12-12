@@ -4,8 +4,13 @@ import com.ark.nimonscooked.Item.ItemEntity;
 import com.ark.nimonscooked.Renderer.Display.Display;
 import com.ark.nimonscooked.Renderer.GameRenderer;
 import com.ark.nimonscooked.World.Position;
+import com.ark.nimonscooked.Item.Items.Ingredient;
+import com.ark.nimonscooked.Item.Items.Utensil.*;
+import com.ark.nimonscooked.Renderer.SpriteManager;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
 
 public class ItemDisplay extends EntityDisplay {
     public ItemDisplay(ItemEntity item){
@@ -15,8 +20,44 @@ public class ItemDisplay extends EntityDisplay {
     public void draw(GraphicsContext gc) {
         double size = GameRenderer.getTileSize();
         Position p = entity.getPosition();
-        gc.setGlobalAlpha(1.0);
-        gc.setFill(Color.ORANGE);
-        gc.fillRect(p.x*size, p.y*size, size, size);
+        String imageName = null;
+        var item = ((ItemEntity)entity).getItem();
+
+        if (item instanceof Plate plate) {
+            if (plate.getCurrentDish() != null && !plate.getCurrentDish().isEmpty()) {
+                imageName = "plate_filled";
+
+            } else {
+                imageName = "plate_empty";
+            }
+        }
+        else if (item instanceof CookingDevice device) {
+            String deviceType = "";
+            if (device instanceof BoilingPot) deviceType = "boiling_pot";
+            else if (device instanceof FryingPan) deviceType = "frying_pan";
+
+
+            Ingredient contents = device.getIngredient();
+            if (contents == null) {
+                imageName = deviceType + "_empty";
+            } else {
+                String ingName = contents.getName().toLowerCase();
+                String state = contents.getState().toString().toLowerCase();
+
+                if (device instanceof BoilingPot) {
+                    imageName = "boiling_pot_filled_" + ingName + "_" + state;
+                } else {
+                    imageName = "frying_pan_filled_" + state;
+                }
+            }
+        }
+        else if (item instanceof Ingredient) {
+        }
+
+        Image img = SpriteManager.getItemImage(imageName);
+        if (img != null) {
+            gc.drawImage(img, p.x * size, p.y * size, size, size);
+        } else {
+        }
     }
 }
