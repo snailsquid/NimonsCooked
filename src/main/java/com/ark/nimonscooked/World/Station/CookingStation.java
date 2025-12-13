@@ -133,4 +133,9 @@ public class CookingStation extends StationEntity implements Station, Updatable,
         if(placedDevice== null || placedDevice.getCurrentDish().isEmpty()) return 0.0f;
         return (float) burnTimer.getElapsedTime()/(COOKED_TIME*1000);
     }
+
+    public CookingDevice getPlacedDevice() {
+        return placedDevice;
+    }
+
 }

@@ -39,4 +39,8 @@ public class IngredientStorage extends StationEntity implements Storage<Ingredie
             plate.addItem(i);
         }
     }
+
+    public String getIngredientName() {
+        return ingredient.getName();
+    }
 }

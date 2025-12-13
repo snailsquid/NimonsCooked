@@ -9,6 +9,7 @@ import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.Rectangle;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class GameRenderer extends Renderer<Entity> {
     private static Color BACKGROUND_COLOR = Color.LIGHTGRAY;
     private EntityDisplayFactory factory ;
 
-    public GameRenderer(RenderManager rm){this(rm, 800, 600, new Position(0,0));}
+    public GameRenderer(RenderManager rm){this(rm, 700, 500, new Position(0,0));}
     public GameRenderer(RenderManager rm, double width, double height, Position position){
         super(width, height, position);
         this.rm = rm;
@@ -41,9 +42,22 @@ public class GameRenderer extends Renderer<Entity> {
     }
 
     public void clear(){
-        gc.setGlobalAlpha(1.0);
-        gc.setFill(BACKGROUND_COLOR);
-        gc.fillRect(0,0, width, height);
+
+        Image floorImg = SpriteManager.getItemImage("floor");
+
+        double cols = width / TILE_SIZE;
+        double rows = height / TILE_SIZE;
+
+        for (int x = 0; x < cols; x++) {
+            for (int y = 0; y < rows; y++) {
+                if (floorImg != null) {
+                    gc.drawImage(floorImg, x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                } else {
+                    gc.setFill(Color.LIGHTGRAY);
+                    gc.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                }
+            }
+        }
     }
 
     public List<Entity> entitiesToRender;
