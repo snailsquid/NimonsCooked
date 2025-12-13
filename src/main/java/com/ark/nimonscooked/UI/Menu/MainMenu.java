@@ -1,10 +1,17 @@
 package com.ark.nimonscooked.UI.Menu;
 
 import com.ark.nimonscooked.NimonsCooked;
+import com.ark.nimonscooked.Renderer.RenderManager;
+import com.ark.nimonscooked.Renderer.SpriteManager;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -16,37 +23,50 @@ public class MainMenu extends VBox {
     public MainMenu(NimonsCooked app) {
         this.app = app;
 
-        this.setAlignment(Pos.CENTER);
-        this.setSpacing(20);
+        VBox vbox = new VBox();
+        vbox.setAlignment(Pos.CENTER);
+        vbox.setSpacing(20);
         this.setStyle("-fx-background-color: #f0e68c");
+        this.setAlignment(Pos.CENTER);
+        this.setSpacing(-350);
 
-        Label title = new Label("Nimons!");
-        title.setFont(Font.font("Verdana", FontWeight.BOLD, 48));
-        title.setTextFill(Color.ORANGERED);
-        title.setEffect(new DropShadow(5, Color.BLACK));
+        HBox anchorPane = new HBox();
+        Image titleImage = SpriteManager.getUIImage("titleImage");
+        ImageView titleImageView = new ImageView(titleImage);
+        titleImageView.setFitWidth(350);
+        titleImageView.setFitHeight(350);
+        titleImageView.setSmooth(false);
+        anchorPane.setAlignment(Pos.CENTER);
+        anchorPane.setStyle("-fx-translate-x: -150");
+        anchorPane.getChildren().add(titleImageView);
 
-        Button btnStart = createMenuButton("Start Game");
+        Image image = SpriteManager.getUIImage("titleText");
+        ImageView titleText = new ImageView(image);
+
+        Button btnStart = createMenuButton("playButton");
         btnStart.setOnAction(e -> app.goToStageSelect());
 
-        Button btnHowTo = createMenuButton("How to Play");
+        Button btnHowTo = createMenuButton("howTo");
         btnHowTo.setOnAction(e -> app.showHowToPlay());
 
-        Button btnExit = createMenuButton("Exit");
+        Button btnExit = createMenuButton("quit");
         btnExit.setOnAction(e -> app.exitGame());
 
-        this.getChildren().addAll(title, btnStart, btnHowTo, btnExit);
+        vbox.getChildren().addAll(titleText, btnStart, btnHowTo, btnExit);
+        this.getChildren().addAll(anchorPane, vbox);
     }
 
     private Button createMenuButton(String text){
-        Button btn = new Button(text);
+        Button btn = new Button();
         btn.setPrefWidth(200);
         btn.setPrefHeight(40);
-        btn.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        Image image = SpriteManager.getUIImage(text);
+        ImageView imageView = new ImageView(image);
+        btn.setGraphic(imageView);
+        btn.setStyle("-fx-background-color: transparent; -fx-border-color: transparent");
 
-        btn.setStyle("-fx-background-color: #ff8c00; -fx-text-fill: white; -fx-background-radius: 10;");
-
-        btn.setOnMouseEntered(e -> btn.setStyle("-fx-background-color: #ff4500; -fx-text-fill: white; -fx-background-radius: 10;"));
-        btn.setOnMouseExited(e -> btn.setStyle("-fx-background-color: #ff8c00; -fx-text-fill: white; -fx-background-radius: 10;"));
+        btn.setOnMouseEntered(e -> btn.setStyle("-fx-scale-x: 1.1; -fx-scale-y:1.05;-fx-background-color: transparent; -fx-border-color: transparent"));
+        btn.setOnMouseExited(e -> btn.setStyle("-fx-scale-x: 1.0; -fx-scale-y: 1.0;-fx-background-color: transparent; -fx-border-color: transparent"));
 
         return btn;
     }

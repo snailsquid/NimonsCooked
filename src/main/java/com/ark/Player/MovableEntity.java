@@ -10,9 +10,11 @@ public class MovableEntity extends Entity implements Movable, Directional {
         this.direction = direction;
     }
 
+    protected Position prevPosition = position;
     @Override
     public void move(Movement movement) {
         // register to renderer
+        prevPosition = new Position(position);
         direction = movement.direction;
         Position p = new Position(position);
         p.add(movement);
@@ -44,5 +46,9 @@ public class MovableEntity extends Entity implements Movable, Directional {
 
     protected Tile getFrontTile(){
         return world.getTile(getFrontPosition());
+    }
+
+    public Position getPrevPosition() {
+        return prevPosition;
     }
 }

@@ -51,4 +51,9 @@ public class AssemblyStation extends StationEntity implements Station {
     public boolean canWork(Item item) {
         return true;
     }
+
+    @Override
+    public void stopWork() {
+
+    }
 }

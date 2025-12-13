@@ -4,15 +4,19 @@ import com.ark.nimonscooked.Game.Order.Order;
 import com.ark.nimonscooked.Game.Round.RoundManager;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 import com.ark.nimonscooked.Renderer.GameRenderer;
+import com.ark.nimonscooked.Renderer.SpriteManager;
 import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.Vector;
 import com.ark.nimonscooked.World.WorldManager;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
 
+import java.nio.channels.spi.SelectorProvider;
 import java.util.List;
 
 public class OrderUI extends UIElement {
@@ -23,37 +27,35 @@ public class OrderUI extends UIElement {
     public OrderUI(Order order){
         this.order = order;
     }
-    double subtitleSize = 15;
-    double titleSize = 20;
-    double p = 2;
+    double subtitleSize = 10;
+    double titleSize = 18;
+    double p = 4;
     @Override
     public void render(GraphicsContext gc) {
 
-        gc.setFill(Color.WHITE);
-        gc.setStroke(Color.GRAY);
-        gc.fillRect(lastPosition.x, lastPosition.y-titleSize+3*p, WIDTH, titleSize);
+        double height = WIDTH*1.38;
+
+        Image image = SpriteManager.getUIImage("order");
+        gc.setImageSmoothing(false);
+        gc.drawImage(image, lastPosition.x, lastPosition.y, WIDTH, height);
+        gc.setTextAlign(TextAlignment.LEFT);
         gc.setFill(Color.BLACK);
-        gc.setFont(Font.font("Arial", FontWeight.SEMI_BOLD, titleSize));
-        double height = titleSize;
-        gc.fillText(order.getRecipe().getName(), lastPosition.x+p, lastPosition.y+p, WIDTH-2*p);
+        gc.setFont(Font.font("Arial", FontWeight.BOLD, titleSize));
+        gc.fillText(order.getRecipe().getName(), lastPosition.x+3*p, lastPosition.y+p+titleSize+4*p, WIDTH-5*p);
 
         List<Ingredient> ingredients = order.getRecipe().getIngredients();
         gc.setFont(Font.font("Arial", FontWeight.NORMAL, subtitleSize));
-
-        Vector ingredientPosition = new Vector(lastPosition.x+p, lastPosition.y+p+ titleSize);
+//
+        Vector ingredientPosition = new Vector(lastPosition.x+3*p, lastPosition.y+p+subtitleSize+titleSize+5*p);
         for(Ingredient ingredient : ingredients){
-            gc.setFill(Color.WHITE);
-            gc.setStroke(Color.GRAY);
-            gc.fillRect(ingredientPosition.x-p, ingredientPosition.y-titleSize+3*p, WIDTH, subtitleSize+p);
             gc.setFill(Color.BLACK);
             gc.fillText(ingredient.getUIString(), ingredientPosition.x, ingredientPosition.y, WIDTH-2*p);
             ingredientPosition.add(new Vector(0, subtitleSize +p));
-            height += subtitleSize+p;
         }
         incrementPosition(new Vector(0, height+p*4));
     }
     public static void resetPosition(){
-        lastPosition = new Position((int)GameRenderer.getTileSize()*RoundManager.getActiveRound().getWorldManager().getCurrentWorld().getWIDTH(),20);
+        lastPosition = new Position((int)GameRenderer.getTileSize()*RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld().getWIDTH(),20);
     }
     public static void incrementPosition(Vector increment){
         lastPosition.add(increment);

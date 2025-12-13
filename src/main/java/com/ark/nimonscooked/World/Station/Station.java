@@ -7,4 +7,6 @@ public interface Station {
 
     Item take();
     boolean canWork(Item item);
+
+    void stopWork();
 }

@@ -59,7 +59,7 @@ public abstract class World {
         e.setPosition(destination);
     }
     public static <T extends Entity> boolean spawn(T entity){
-        return spawn(RoundManager.getActiveRound().getWorldManager().getCurrentWorld(), entity);
+        return spawn(RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld(), entity);
     }
     public static <T extends Entity> boolean spawn(World world, T entity){
         entity.setWorld(world);

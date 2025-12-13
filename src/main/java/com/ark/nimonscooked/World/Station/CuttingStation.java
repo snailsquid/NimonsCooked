@@ -27,10 +27,13 @@ public class CuttingStation extends StationEntity implements Station, Progressab
     }
 
     public boolean place(Item item) {
+        if(!inventory.getSlot(0).isEmpty() && progress != 0.0){
+            return true;
+        }
         if (inventory.getSlot(0).isEmpty() == false) {
             return false;
         }
-        if ((item instanceof Ingredient) == false) {
+        if (!(item instanceof Ingredient) ) {
             return false;
         }
         Ingredient ingredient = (Ingredient) item;
