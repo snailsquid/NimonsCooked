@@ -14,10 +14,11 @@ public class HowToPlayMenu extends VBox {
 
     private static final String GUIDE_TEXT =
             "Controls:\n" +
-                    "WASD / Arrow Keys : Move Chef\n" +
+                    "WASD : Move Chef\n" +
                     "J : Pick Up / Drop Item\n" +
                     "I : Switch Chef\n" +
-                    "ESC : Pause Game\n\n" +
+                    "K : Use\n" +
+                    "P : Pause Game\n\n" +
                     "Gameplay:\n" +
                     "1. Take ingredients from storage.\n" +
                     "2. Process them at stations (Cut, Cook).\n" +
@@ -35,7 +36,7 @@ public class HowToPlayMenu extends VBox {
 
         Label content = new Label(GUIDE_TEXT);
         content.setFont(Font.font("Arial", 16));
-        content.setTextAlignment(TextAlignment.CENTER);
+        content.setTextAlignment(TextAlignment.JUSTIFY);
         content.setTextFill(Color.DARKSLATEGRAY);
 
         Button btnBack = new Button("Back to Main Menu");

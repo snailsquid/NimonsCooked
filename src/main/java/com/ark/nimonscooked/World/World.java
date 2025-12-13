@@ -20,6 +20,14 @@ public abstract class World {
     protected final WorldManager worldManager;
     private PlateStorage plateStorage;
 
+    public int getWIDTH() {
+        return WIDTH;
+    }
+
+    public int getHEIGHT() {
+        return HEIGHT;
+    }
+
     public World(WorldManager worldManager, int width, int height){
         this.worldManager = worldManager;
         WIDTH = width;
@@ -51,7 +59,7 @@ public abstract class World {
         e.setPosition(destination);
     }
     public static <T extends Entity> boolean spawn(T entity){
-        return spawn(RoundManager.getActiveRound().getWorldManager().getCurrentWorld(), entity);
+        return spawn(RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld(), entity);
     }
     public static <T extends Entity> boolean spawn(World world, T entity){
         entity.setWorld(world);

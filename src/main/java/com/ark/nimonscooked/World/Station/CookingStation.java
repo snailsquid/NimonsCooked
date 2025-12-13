@@ -71,6 +71,11 @@ public class CookingStation extends StationEntity implements Station, Updatable,
     }
 
     @Override
+    public void stopWork() {
+        // Do nothing
+    }
+
+    @Override
     public boolean work(Item item) {
         if(!canWork(item)){
             System.out.println("Cant work with "+item);

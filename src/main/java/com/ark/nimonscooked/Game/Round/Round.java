@@ -1,9 +1,11 @@
 package com.ark.nimonscooked.Game.Round;
 
 import com.ark.Player.PlayerManager;
+import com.ark.nimonscooked.Game.Manager;
 import com.ark.nimonscooked.Game.Order.OrderManager;
 import com.ark.nimonscooked.Game.Score.ScoreManager;
 import com.ark.nimonscooked.NimonsCooked;
+import com.ark.nimonscooked.UI.CountdownUI;
 import com.ark.nimonscooked.UI.HeldItemUI;
 import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.Updatable;
@@ -23,22 +25,22 @@ public class Round implements Updatable {
     private final double initialTime;
     private double countdown;
 
-    private List<UIElement> elements;
+    private List<UIElement> elements = new ArrayList<>();
 
     public Round(double time){
         System.out.println("Initializing Round...");
         worldManager = new WorldManager(this);
-        playerManager = new PlayerManager();
+        playerManager = PlayerManager.getInstance();
         orderManager = new OrderManager(this);
-        scoreManager = new ScoreManager();
-        elements = new ArrayList<>();
+        scoreManager = new ScoreManager(this);
         initialTime = time;
         countdown = time;
         elements = new ArrayList<>();
 
         elements.add(new HeldItemUI());
-        elements.add(new CountdownUI());
+        elements.add(new CountdownUI(this));
 
+        NimonsCooked.registerUpdate(this);
     }
     public void begin(){
         System.out.println("Round Begin: Switching Map...");
@@ -55,7 +57,6 @@ public class Round implements Updatable {
     public void addUIElement(UIElement element){elements.add(element);}
     public void removeUIElement(UIElement element){elements.remove(element);}
     public WorldManager getWorldManager(){return worldManager;}
-    public PlayerManager getPlayerManager() {return playerManager;}
     public ScoreManager getScoreManager(){return scoreManager;}
 
     public OrderManager getOrderManager() {
@@ -66,7 +67,11 @@ public class Round implements Updatable {
     public void update(double dt) {
         countdown -= dt;
         if(countdown <= 0){
-            NimonsCooked.getInstance();
+            NimonsCooked.getInstance().endGame();
         }
+    }
+
+    public double getCountdown(){
+        return countdown;
     }
 }

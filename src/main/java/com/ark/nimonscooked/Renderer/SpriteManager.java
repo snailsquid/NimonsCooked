@@ -28,4 +28,18 @@ public class SpriteManager {
         return textures.get(imageName);
     }
 
+    public static Image getUIImage(String uiName){
+        if(uiName == null) return null;
+        if(!textures.containsKey(uiName)){
+            try{
+                String path = IMAGE_PATH + "ui_"+uiName+".png";
+                Image img = new Image(SpriteManager.class.getResourceAsStream(path));
+                textures.put(uiName, img);
+            } catch (Exception e){
+                textures.put(uiName, new Image(SpriteManager.class.getResourceAsStream(IMAGE_PATH+"fallback.png")));
+            }
+        }
+        return textures.get(uiName);
+    }
+
 }

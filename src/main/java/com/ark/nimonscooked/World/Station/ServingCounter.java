@@ -25,7 +25,7 @@ public class ServingCounter extends StationEntity implements Counter {
         Plate plate = new Plate();
         plate.setCleanState(false);
         player.getInventory().getSlot().takeItem();
-        RoundManager.getActiveRound().getWorldManager().getCurrentWorld().getPlateStorage().store(plate);
+        RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld().getPlateStorage().store(plate);
     }
 
     @Override
@@ -34,6 +34,6 @@ public class ServingCounter extends StationEntity implements Counter {
         if(plate.getCurrentDish().isEmpty()) return;
 
         System.out.println("Serving item: " + item);
-        RoundManager.getActiveRound().getOrderManager().finishDish(plate.getCurrentDish());
+        RoundManager.getInstance().getActiveRound().getOrderManager().finishDish(plate.getCurrentDish());
     }
 }

@@ -16,7 +16,7 @@ import java.util.*;
 public class OrderManager implements Updatable, Manager, Startable {
     Round round;
     final double DELAY = 20;
-    final int MAX_ORDER = 5;
+    final int MAX_ORDER = 3;
     List<Order> activeOrders = new ArrayList<>();
     final int MAX_FAIL = 5;
 
@@ -27,7 +27,7 @@ public class OrderManager implements Updatable, Manager, Startable {
     }
 
     private Recipe getRandomRecipe(){
-        if(RoundManager.getActiveRound().getWorldManager().getCurrentWorld() instanceof Map map){
+        if(RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld() instanceof Map map){
             List<Recipe> recipes = Arrays.stream(map.getAllowedRecipes()).toList();
             return recipes.get(new Random().nextInt(recipes.size()));
         }else{
@@ -39,11 +39,11 @@ public class OrderManager implements Updatable, Manager, Startable {
     double deltaTime;
     int count;
     final int DEFAULT_REWARD = 120;
-    final int DEFAULT_PENALTY = 120;
+    final int DEFAULT_PENALTY = 20;
     final int DEFAULT_TIME = 60;
     @Override
     public void update(double dt) {
-        if(RoundManager.getActiveRound().getWorldManager().getCurrentWorld()!=null);
+        if(RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld()!=null);
         deltaTime += dt;
         if(deltaTime > DELAY && activeOrders.size() < MAX_ORDER){
             deltaTime = 0;
@@ -59,7 +59,6 @@ public class OrderManager implements Updatable, Manager, Startable {
     private void addOrder(Order order){
         NimonsCooked.registerUpdate(order);
         activeOrders.add(order);
-        System.out.println("New Order! "+order);
     }
 
     public void removeOrder(Order order){

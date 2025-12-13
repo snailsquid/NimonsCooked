@@ -25,13 +25,16 @@ public class LevelManager {
 
     private static LevelManager instance;
     private final List<LevelData> levels;
+    private LevelData currentLevel;
 
     private LevelManager() {
         levels = new ArrayList<>();
 
         levels.add(new LevelData(1, "Sushi Map", "Sushi Map (Target: 100)", 100, true));
-        levels.add(new LevelData(2, "...", "...", 0, false)); // kalo mau tambah level lagi
+        levels.add(new LevelData(2, "Sushi Map", "Sushi Map (Target: 150)", 150, false));
+        levels.add(new LevelData(3, "Sushi Map", "Sushi Map (Target: 200)", 200, false));
 
+        switchLevel(1);
     }
 
     public static LevelManager getInstance() {
@@ -46,6 +49,21 @@ public class LevelManager {
     public LevelData getLevel(int index) {
         if (index >= 0 && index < levels.size()) {
             return levels.get(index);
+        }
+        return null;
+    }
+
+    public void switchLevel(int id){
+        currentLevel = getLevelFromID(id);
+    }
+
+    public LevelData getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public LevelData getLevelFromID(int id){
+        for(LevelData level : levels){
+            if(level.id == id) return level;
         }
         return null;
     }

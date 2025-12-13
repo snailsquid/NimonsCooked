@@ -5,7 +5,7 @@ import com.ark.nimonscooked.Item.Preparable;
 
 import java.util.Objects;
 
-public class Ingredient extends Item implements Preparable {
+public class Ingredient extends Item implements Preparable, Comparable<Ingredient> {
     IngredientState state;
     private final boolean choppable;
     private final boolean cookable;
@@ -100,5 +100,10 @@ public class Ingredient extends Item implements Preparable {
 
     public String getUIString(){
         return getName()+"("+state+")";
+    }
+
+    @Override
+    public int compareTo(Ingredient o) {
+        return this.name.compareTo(o.name);
     }
 }
