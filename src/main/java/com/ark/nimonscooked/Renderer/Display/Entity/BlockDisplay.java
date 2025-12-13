@@ -1,11 +1,11 @@
 package com.ark.nimonscooked.Renderer.Display.Entity;
 
-import com.ark.nimonscooked.Interactable.BlockEntity;
 import com.ark.nimonscooked.Renderer.GameRenderer;
 import com.ark.nimonscooked.Renderer.SpriteManager;
 import com.ark.nimonscooked.World.Entity;
 import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.World.Station.*;
+import com.ark.nimonscooked.Item.Item;
 import com.ark.nimonscooked.Item.Items.Utensil.CookingDevice;
 import com.ark.nimonscooked.Item.Items.Utensil.BoilingPot;
 import com.ark.nimonscooked.Item.Items.Utensil.FryingPan;
@@ -27,33 +27,62 @@ public class BlockDisplay extends EntityDisplay{
         String imageName = null;
 
         if (entity instanceof AssemblyStation) {
-            imageName = "assembly_station";
-        } else if (entity instanceof CuttingStation) {
-            imageName = "cutting_station";
-        } else if (entity instanceof ServingCounter) {
-            imageName = "serving_counter";
-        } else if (entity instanceof TrashStation) {
-            imageName = "trash_station";
-        } else if (entity instanceof WashingStation ws) {
-            if (ws.hasDirtyPlates()) {
-                imageName = "washing_station_dirty_plates";
-            } else {
-                imageName = "washing_station";
+            imageName = "block_assembly";
+        }
+
+        else if (entity instanceof CuttingStation cs) {
+            drawImage(gc, "block_cutting", p, size);
+
+            if (cs.hasItem()) {
+                Item item = cs.peek();
+                if (item instanceof Ingredient ingredient) {
+                    String name = ingredient.getName().toLowerCase().replace(" ", "_");
+                    String state = ingredient.getState().toString().toLowerCase();
+                    String itemImg = "item_" + name + "_" + state;
+                    drawImage(gc, itemImg, p, size);
+                }
             }
+            return;
+
+        } else if (entity instanceof ServingCounter) {
+            imageName = "block_serving";
+        } else if (entity instanceof TrashStation) {
+            imageName = "block_trash";
+        } else if (entity instanceof WashingStation ws) {
+
+            int dirty = ws.getDirtyPlateCount();
+            int clean = ws.getCleanPlateCount();
+
+            if (dirty > 0 && clean > 0) {
+                imageName = "block_washing_filled_cleandirty";
+            } else if (dirty > 0) {
+                imageName = "block_washing_filled_dirty";
+            } else if (clean > 0) {
+                imageName = "block_washing_filled";
+            } else {
+                imageName = "block_washing_empty";
+            }
+
         } else if (entity instanceof IngredientStorage storage) {
-            String ingName = storage.take().getName().toLowerCase();
-            imageName = "storage_ingredient_" + ingName;
+            String ingName = storage.getIngredientName().toLowerCase().replace(" ", "_");
+            String storageImg = "storage_ingredient_" + ingName;
+
+            if (SpriteManager.getItemImage(storageImg) != null) {
+                imageName = storageImg;
+            } else {
+                imageName = "block_assembly";
+            }
         } else if (entity instanceof PlateStorage) {
             imageName = "storage_plate";
         } else if (entity instanceof CookingStation cs) {
-            imageName = "stove";
-            drawImage(gc, imageName, p, size);
             CookingDevice device = cs.getPlacedDevice();
+            imageName = (device != null) ? "block_cooking_on" : "block_cooking_off";
+
+            drawImage(gc, imageName, p, size);
+
             if (device != null) {
                 String deviceImg = getDeviceImageName(device);
-                if (deviceImg != null) {
-                    drawImage(gc, deviceImg, p, size);
-                }
+                if (deviceImg != null) drawImage(gc, deviceImg, p, size);
             }
             return;
         }
@@ -61,33 +90,24 @@ public class BlockDisplay extends EntityDisplay{
         if (imageName != null) {
             drawImage(gc, imageName, p, size);
         } else {
-            // Fallback
             gc.setFill(Color.BROWN);
             gc.fillRect(p.x * size, p.y * size, size, size);
         }
     }
 
     private String getDeviceImageName(CookingDevice device) {
-        String deviceType = (device instanceof BoilingPot) ? "boiling_pot" : "frying_pan";
         Ingredient contents = device.getIngredient();
+        String state = (contents != null) ? contents.getState().toString().toLowerCase() : "empty";
 
-        if (contents == null) {
-            // frying_pan_empty / boiling_pot_empty
-            // Cek apakah frying_pan punya suffix _empty di file Anda.
-            // Jika di list file adanya "frying_pan_empty", gunakan ini:
-            return deviceType + "_empty";
-        } else {
-            String ingName = contents.getName().toLowerCase();
-            String state = contents.getState().toString().toLowerCase(); // raw, cooked, burned
+        if (device instanceof BoilingPot) {
+            if (contents == null) return "item_pot_empty";
+            return "item_pot_filled_" + state;
 
-            if (device instanceof BoilingPot) {
-                // boiling_pot_filled_rice_raw
-                return "boiling_pot_filled_" + ingName + "_" + state;
-            } else {
-                // frying_pan_filled_raw (tanpa nama ingredient, sesuai list file Anda)
-                return "frying_pan_filled_" + state;
-            }
+        } else if (device instanceof FryingPan) {
+            if (contents == null) return "item_pan_empty";
+            return "pan_filled_" + state;
         }
+        return null;
     }
 
         private void drawImage(GraphicsContext gc, String name, Position p, double size) {

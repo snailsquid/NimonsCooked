@@ -19,9 +19,12 @@ public class IngredientDisplay extends EntityDisplay {
         double size = GameRenderer.getTileSize();
         Position p = entity.getPosition();
 
+
         if (((ItemEntity)entity).getItem() instanceof Ingredient ingredient) {
+
             String name = ingredient.getName().toLowerCase().replace(" ", "_");
-            String state = ingredient.getState().toString().toLowerCase();
+            String state = ingredient.getState().toString().toLowerCase(); // raw, chopped, cooked, burned
+
             String imageName = "item_" + name + "_" + state;
 
             var img = SpriteManager.getItemImage(imageName);
@@ -29,7 +32,7 @@ public class IngredientDisplay extends EntityDisplay {
             if (img != null) {
                 gc.drawImage(img, p.x * size, p.y * size, size, size);
             } else {
-                gc.setFill(colorFromString(entity.getName()));
+                gc.setFill(colorFromString(ingredient.getName()));
                 gc.fillRect(p.x * size, p.y * size, size, size);
             }
         }

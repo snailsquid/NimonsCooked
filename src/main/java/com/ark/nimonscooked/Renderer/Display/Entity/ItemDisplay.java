@@ -1,15 +1,14 @@
 package com.ark.nimonscooked.Renderer.Display.Entity;
 
-import com.ark.nimonscooked.Item.ItemEntity;
-import com.ark.nimonscooked.Renderer.Display.Display;
-import com.ark.nimonscooked.Renderer.GameRenderer;
-import com.ark.nimonscooked.World.Position;
-import com.ark.nimonscooked.Item.Items.Ingredient;
-import com.ark.nimonscooked.Item.Items.Utensil.*;
-import com.ark.nimonscooked.Renderer.SpriteManager;
 import com.ark.nimonscooked.Game.Order.Recipe;
 import com.ark.nimonscooked.Game.Round.RoundManager;
+import com.ark.nimonscooked.Item.ItemEntity;
+import com.ark.nimonscooked.Item.Items.Ingredient;
+import com.ark.nimonscooked.Item.Items.Utensil.*;
+import com.ark.nimonscooked.Renderer.GameRenderer;
+import com.ark.nimonscooked.Renderer.SpriteManager;
 import com.ark.nimonscooked.World.Maps.Map;
+import com.ark.nimonscooked.World.Position;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -19,6 +18,7 @@ public class ItemDisplay extends EntityDisplay {
     public ItemDisplay(ItemEntity item){
         super(item);
     }
+
     @Override
     public void draw(GraphicsContext gc) {
         double size = GameRenderer.getTileSize();
@@ -27,53 +27,59 @@ public class ItemDisplay extends EntityDisplay {
         var item = ((ItemEntity)entity).getItem();
 
         if (item instanceof Plate plate) {
-            if (plate.getCurrentDish() != null && !plate.getCurrentDish().isEmpty()) {
-                imageName = "plate_filled";
+            if (!plate.isClean()) {
+                imageName = "item_plate_dirty";
+            }
+            else if (plate.getCurrentDish() != null && !plate.getCurrentDish().isEmpty()) {
+                imageName = "item_plate_filled";
+
                 var currentWorld = RoundManager.getActiveRound().getWorldManager().getCurrentWorld();
                 if (currentWorld instanceof Map map) {
                     for (Recipe recipe : map.getAllowedRecipes()) {
                         if (recipe.hasSameIngredients(plate.getCurrentDish().getContents())) {
-                            String recipeImgName = recipe.getName().toLowerCase().replace(" ", "_");
-
-                            if (SpriteManager.getItemImage(recipeImgName) != null) {
-                                imageName = recipeImgName;
+                            String rawName = recipe.getName().toLowerCase().replace(" ", "");
+                            if (SpriteManager.getItemImage("item_" + rawName) != null) {
+                                imageName = "item_" + rawName;
+                            }
+                            else if (rawName.contains("fishcucumber")) {
+                                imageName = "item_fishcucumber";
                             }
                             break;
                         }
                     }
                 }
             } else {
-                imageName = "plate_empty";
+                imageName = "item_plate_empty";
             }
         }
 
         else if (item instanceof CookingDevice device) {
-            String deviceType = "";
-            if (device instanceof BoilingPot) deviceType = "boiling_pot";
-            else if (device instanceof FryingPan) deviceType = "frying_pan";
-
-
-            Ingredient contents = device.getIngredient();
-            if (contents == null) {
-                imageName = deviceType + "_empty";
-            } else {
-                String ingName = contents.getName().toLowerCase();
-                String state = contents.getState().toString().toLowerCase();
-
-                if (device instanceof BoilingPot) {
-                    imageName = "boiling_pot_filled_" + ingName + "_" + state;
-                } else {
-                    imageName = "frying_pan_filled_" + state;
-                }
-            }
+            imageName = getDeviceImageName(device);
         }
-        else if (item instanceof Ingredient) {
+
+        else if (item instanceof Ingredient ingredient) {
+            String name = ingredient.getName().toLowerCase().replace(" ", "_");
+            String state = ingredient.getState().toString().toLowerCase();
+            imageName = "item_" + name + "_" + state;
         }
 
         Image img = SpriteManager.getItemImage(imageName);
         if (img != null) {
             gc.drawImage(img, p.x * size, p.y * size, size, size);
-        } else {
         }
+    }
+
+    private String getDeviceImageName(CookingDevice device) {
+        Ingredient contents = device.getIngredient();
+        String state = (contents != null) ? contents.getState().toString().toLowerCase() : "empty";
+
+        if (device instanceof BoilingPot) {
+            if (contents == null) return "item_pot_empty";
+            return "item_pot_filled_" + state;
+        } else if (device instanceof FryingPan) {
+            if (contents == null) return "item_pan_empty";
+            return "pan_filled_" + state;
+        }
+        return null;
     }
 }

@@ -9,6 +9,7 @@ import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.Updatable;
 import com.ark.nimonscooked.World.Maps.SushiMap;
 import com.ark.nimonscooked.World.WorldManager;
+import com.ark.nimonscooked.UI.CountdownUI;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,8 +34,10 @@ public class Round implements Updatable {
         elements = new ArrayList<>();
         initialTime = time;
         countdown = time;
+        elements = new ArrayList<>();
 
         elements.add(new HeldItemUI());
+        elements.add(new CountdownUI());
 
     }
     public void begin(){
