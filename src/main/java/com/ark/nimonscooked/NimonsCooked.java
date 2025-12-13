@@ -209,7 +209,7 @@ public class NimonsCooked extends Application {
     }
 
     public void endGame(){
-        if(RoundManager.getInstance().getActiveRound().getScoreManager().getCurrentScore()>=100){
+        if(RoundManager.getInstance().getActiveRound().getScoreManager().getCurrentScore()>=LevelManager.getInstance().getLevelFromID(currentLevelIndex).targetScore){
             finishGame(true);
         }else finishGame(false);
     }

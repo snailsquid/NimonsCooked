@@ -129,7 +129,7 @@ public class StageSelectMenu extends VBox {
         btnStart.setPrefWidth(150);
         btnStart.setPrefHeight(50);
         btnStart.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        btnBack.setStyle("-fx-background-color: transparent;");
+        btnStart.setStyle("-fx-background-color: transparent;");
         btnStart.setOnMouseEntered(e -> btnStart.setStyle("-fx-scale-x: 1.1; -fx-scale-y:1.05;-fx-background-color: transparent; -fx-border-color: transparent"));
         btnStart.setOnMouseExited(e -> btnStart.setStyle("-fx-scale-x: 1.0; -fx-scale-y: 1.0;-fx-background-color: transparent; -fx-border-color: transparent"));
 
