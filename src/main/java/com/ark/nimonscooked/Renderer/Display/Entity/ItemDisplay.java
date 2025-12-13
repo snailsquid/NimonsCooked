@@ -33,7 +33,7 @@ public class ItemDisplay extends EntityDisplay {
             else if (plate.getCurrentDish() != null && !plate.getCurrentDish().isEmpty()) {
                 imageName = "item_plate_filled";
 
-                var currentWorld = RoundManager.getActiveRound().getWorldManager().getCurrentWorld();
+                var currentWorld = RoundManager.getInstance().getActiveRound().getWorldManager().getCurrentWorld();
                 if (currentWorld instanceof Map map) {
                     for (Recipe recipe : map.getAllowedRecipes()) {
                         if (recipe.hasSameIngredients(plate.getCurrentDish().getContents())) {

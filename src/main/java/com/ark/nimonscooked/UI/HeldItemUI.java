@@ -25,7 +25,7 @@ public class HeldItemUI extends UIElement {
 
     @Override
     public void render(GraphicsContext gc) {
-        Player activePlayer = PlayerManager.getActivePlayer();
+        Player activePlayer = PlayerManager.getInstance().getActivePlayer();
         if (activePlayer == null) return;
 
         double canvasWidth = gc.getCanvas().getWidth();
