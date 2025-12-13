@@ -3,11 +3,14 @@ package com.ark.nimonscooked.UI.Menu;
 import com.ark.nimonscooked.Game.Level.LevelManager;
 import com.ark.nimonscooked.NimonsCooked;
 
+import com.ark.nimonscooked.Renderer.SpriteManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -36,6 +39,11 @@ public class StageSelectMenu extends VBox {
         Label title = new Label("Select Stage");
         title.setFont(Font.font("Verdana", FontWeight.BOLD, 40));
         title.setTextFill(Color.SADDLEBROWN);
+        Image titleImage = SpriteManager.getUIImage("selectStage");
+        ImageView titleImageView = new ImageView(titleImage);
+        titleImageView.setFitWidth(200);
+        titleImageView.setSmooth(false);
+        titleImageView.setPreserveRatio(true);
 
         VBox levelListContainer = new VBox(15);
         levelListContainer.setAlignment(Pos.CENTER);
@@ -54,15 +62,19 @@ public class StageSelectMenu extends VBox {
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
 
-        Button btnBackMain = new Button("Back to Main Menu");
+        Button btnBackMain = new Button();
         btnBackMain.setPrefWidth(200);
         btnBackMain.setPrefHeight(40);
-        btnBackMain.setFont(Font.font("Arial", FontWeight.BOLD, 14));
-        btnBackMain.setStyle("-fx-background-color: #A52A2A; -fx-text-fill: white; -fx-background-radius: 10;");
+        Image image = SpriteManager.getUIImage("back");
+        ImageView imageView = new ImageView(image);
+        btnBackMain.setGraphic(imageView);
+        btnBackMain.setStyle("-fx-background-color: transparent;");
+        btnBackMain.setOnMouseEntered(e -> btnBackMain.setStyle("-fx-scale-x: 1.1; -fx-scale-y:1.05;-fx-background-color: transparent; -fx-border-color: transparent"));
+        btnBackMain.setOnMouseExited(e -> btnBackMain.setStyle("-fx-scale-x: 1.0; -fx-scale-y: 1.0;-fx-background-color: transparent; -fx-border-color: transparent"));
         btnBackMain.setOnAction(e -> app.showMainMenu());
 
         this.setSpacing(20);
-        this.getChildren().addAll(title, scrollPane, btnBackMain);
+        this.getChildren().addAll(titleImageView, scrollPane, btnBackMain);
     }
 
     private void showPreview(LevelManager.LevelData data, int index) {
@@ -99,17 +111,27 @@ public class StageSelectMenu extends VBox {
         HBox actionButtons = new HBox(20);
         actionButtons.setAlignment(Pos.CENTER);
 
-        Button btnBack = new Button("Back");
+        Button btnBack = new Button();
+        Image image = SpriteManager.getUIImage("back");
+        ImageView imageView = new ImageView(image);
+        btnBack.setGraphic(imageView);
         btnBack.setPrefWidth(150);
         btnBack.setPrefHeight(50);
-        btnBack.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         btnBack.setOnAction(e -> showStageList());
+        btnBack.setStyle("-fx-background-color: transparent;");
+        btnBack.setOnMouseEntered(e -> btnBack.setStyle("-fx-scale-x: 1.1; -fx-scale-y:1.05;-fx-background-color: transparent; -fx-border-color: transparent"));
+        btnBack.setOnMouseExited(e -> btnBack.setStyle("-fx-scale-x: 1.0; -fx-scale-y: 1.0;-fx-background-color: transparent; -fx-border-color: transparent"));
 
-        Button btnStart = new Button("Start Game");
+        Button btnStart = new Button();
+        Image imageStart = SpriteManager.getUIImage("start");
+        ImageView imageStartView = new ImageView(imageStart);
+        btnStart.setGraphic(imageStartView);
         btnStart.setPrefWidth(150);
         btnStart.setPrefHeight(50);
         btnStart.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        btnStart.setStyle("-fx-background-color: #228B22; -fx-text-fill: white; -fx-background-radius: 10;");
+        btnBack.setStyle("-fx-background-color: transparent;");
+        btnStart.setOnMouseEntered(e -> btnStart.setStyle("-fx-scale-x: 1.1; -fx-scale-y:1.05;-fx-background-color: transparent; -fx-border-color: transparent"));
+        btnStart.setOnMouseExited(e -> btnStart.setStyle("-fx-scale-x: 1.0; -fx-scale-y: 1.0;-fx-background-color: transparent; -fx-border-color: transparent"));
 
         btnStart.setOnAction(e -> {
             System.out.println("Starting level: " + data.name);
