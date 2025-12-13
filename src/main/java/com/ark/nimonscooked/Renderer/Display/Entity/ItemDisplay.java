@@ -7,6 +7,9 @@ import com.ark.nimonscooked.World.Position;
 import com.ark.nimonscooked.Item.Items.Ingredient;
 import com.ark.nimonscooked.Item.Items.Utensil.*;
 import com.ark.nimonscooked.Renderer.SpriteManager;
+import com.ark.nimonscooked.Game.Order.Recipe;
+import com.ark.nimonscooked.Game.Round.RoundManager;
+import com.ark.nimonscooked.World.Maps.Map;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -25,20 +28,13 @@ public class ItemDisplay extends EntityDisplay {
 
         if (item instanceof Plate plate) {
             if (plate.getCurrentDish() != null && !plate.getCurrentDish().isEmpty()) {
-                // Default image
                 imageName = "plate_filled";
-
-                // Cek apakah isi piring cocok dengan salah satu resep di Map saat ini
-                // untuk menampilkan gambar spesifik (misal: kappa_maki)
                 var currentWorld = RoundManager.getActiveRound().getWorldManager().getCurrentWorld();
                 if (currentWorld instanceof Map map) {
                     for (Recipe recipe : map.getAllowedRecipes()) {
-                        // Gunakan method hasSameIngredients dari Recipe.java
                         if (recipe.hasSameIngredients(plate.getCurrentDish().getContents())) {
-                            // Convert nama resep ke format file: "Kappa Maki" -> "kappa_maki"
                             String recipeImgName = recipe.getName().toLowerCase().replace(" ", "_");
 
-                            // Cek apakah gambar ada di SpriteManager
                             if (SpriteManager.getItemImage(recipeImgName) != null) {
                                 imageName = recipeImgName;
                             }

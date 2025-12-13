@@ -19,7 +19,7 @@ public class IngredientDisplay extends EntityDisplay {
         double size = GameRenderer.getTileSize();
         Position p = entity.getPosition();
 
-        if (entity.getItem() instanceof Ingredient ingredient) {
+        if (((ItemEntity)entity).getItem() instanceof Ingredient ingredient) {
             String name = ingredient.getName().toLowerCase().replace(" ", "_");
             String state = ingredient.getState().toString().toLowerCase();
             String imageName = "item_" + name + "_" + state;
