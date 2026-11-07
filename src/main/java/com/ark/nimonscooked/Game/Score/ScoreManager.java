@@ -9,7 +9,7 @@ public class ScoreManager implements Manager {
     Round round;
     public ScoreManager(Round round){
         this.round = round;
-        round.addUIElement(new ScoreUI(this));
+//        round.addUIElement(new ScoreUI(this));
     }
     public int currentScore = 0;
 

@@ -7,6 +7,7 @@ import com.ark.nimonscooked.Game.Score.ScoreManager;
 import com.ark.nimonscooked.NimonsCooked;
 import com.ark.nimonscooked.UI.CountdownUI;
 import com.ark.nimonscooked.UI.HeldItemUI;
+import com.ark.nimonscooked.UI.ScoreUI;
 import com.ark.nimonscooked.UIElement;
 import com.ark.nimonscooked.Updatable;
 import com.ark.nimonscooked.World.Maps.SushiMap;
@@ -39,6 +40,7 @@ public class Round implements Updatable {
 
         elements.add(new HeldItemUI());
         elements.add(new CountdownUI(this));
+        elements.add(new ScoreUI(scoreManager));
 
         NimonsCooked.registerUpdate(this);
     }

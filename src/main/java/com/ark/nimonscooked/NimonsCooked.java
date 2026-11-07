@@ -40,7 +40,7 @@ public class NimonsCooked extends Application {
     private static RenderManager renderManager;
     private static RoundManager roundManager;
     private InputManager inputManager;
-    private static double WIDTH = 700, HEIGHT = 500;
+    private static double WIDTH = 800, HEIGHT = 500;
     private static List<Updatable> updateList = new CopyOnWriteArrayList<>();
     private static List<Startable> startList = new ArrayList<>();
 

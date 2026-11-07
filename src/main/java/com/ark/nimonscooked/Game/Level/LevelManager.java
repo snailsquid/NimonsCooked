@@ -30,11 +30,11 @@ public class LevelManager {
     private LevelManager() {
         levels = new ArrayList<>();
 
-        levels.add(new LevelData(1, "Sushi Map", "Sushi Map (Target: 100)", 100, true));
-        levels.add(new LevelData(2, "Sushi Map", "Sushi Map (Target: 150)", 150, false));
-        levels.add(new LevelData(3, "Sushi Map", "Sushi Map (Target: 200)", 200, false));
+        levels.add(new LevelData(0, "Sushi Map", "Sushi Map (Target: 100)", 100, true));
+        levels.add(new LevelData(1, "Sushi Map", "Sushi Map (Target: 150)", 150, false));
+        levels.add(new LevelData(2, "Sushi Map", "Sushi Map (Target: 200)", 200, false));
 
-        switchLevel(1);
+        switchLevel(0);
     }
 
     public static LevelManager getInstance() {

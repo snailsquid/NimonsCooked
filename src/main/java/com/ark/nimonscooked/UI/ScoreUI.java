@@ -31,6 +31,7 @@ public class ScoreUI extends UIElement {
         gc.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("SCORE: "+currentScore, NimonsCooked.getWIDTH()/2, NimonsCooked.getHEIGHT()-20);
+        gc.fillRect(0,0,20,20);
 
         if(countdown<=0){
             lastScore = currentScore;

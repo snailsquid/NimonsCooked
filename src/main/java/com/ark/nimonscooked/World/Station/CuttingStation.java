@@ -111,7 +111,8 @@ public class CuttingStation extends StationEntity implements Station, Progressab
     }
 
     public float getProgress() {
-        return (float)Math.min(progress, 1.0);
+        float progresss = (float)Math.min(progress, 1.0);
+        return progresss;
     }
 
     public double getWorkDuration() {
